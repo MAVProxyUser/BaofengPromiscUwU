@@ -199,7 +199,7 @@ body{
 
 /* ===== MOBILE ===== */
 @media(max-width:640px){
-  /* Phase 1: stack art above content */
+  /* Phase 1: small art strip on top, content below */
   #p1{flex-direction:column}
   #p1 .art-col{
     flex:0 0 170px;min-height:0;
@@ -219,8 +219,11 @@ body{
   #connectBtn{padding:14px 20px;font-size:14px}
   .connect-note{font-size:11px}
 
-  /* Phase 2: drop art image, full-width log */
-  .flash-art{display:none}
+  /* Phase 2: GIF stacks above the log, full width */
+  #p2 .content-row{flex-direction:column;gap:10px;padding:8px 0}
+  .flash-art{justify-content:center;flex:0 0 auto}
+  .flash-art img{height:min(22vh,150px);width:auto;border-radius:12px}
+  .flash-right{flex:1;min-height:0}
   #p2 .flash-overlay{padding:0 12px 12px}
   .flash-header{padding:10px 0}
   .flash-header .caption{font-size:13px}
@@ -229,13 +232,22 @@ body{
   .phase-steps{gap:4px;flex-wrap:wrap}
   .pstep{font-size:9px;padding:3px 7px}
 
-  /* Phase 3: single column, hide art */
+  /* Phase 3: content above, art image below */
   #p3{flex-direction:column}
-  #p3 .done-art{display:none}
-  #p3 .done-left{padding:28px 20px;gap:20px}
-  .demon-time{font-size:clamp(52px,16vw,80px)}
+  #p3 .done-left{flex:0 0 auto;padding:24px 20px 12px;gap:16px}
+  .demon-time{font-size:clamp(44px,14vw,72px)}
   .done-btns{flex-direction:column}
   #flashAgainBtn,.done-secondary{width:100%;text-align:center}
+  #p3 .done-art{
+    flex:1;min-height:200px;
+    background:radial-gradient(ellipse at 50% 20%,#2d0a2e 0%,#180d28 50%,#06080C 100%);
+  }
+  #p3 .done-art::before{background:linear-gradient(to bottom,var(--bg) 0%,transparent 25%)}
+  #p3 .done-art img{
+    height:100%;width:100%;
+    object-fit:cover;object-position:top center;
+  }
+  .star-burst{font-size:18px;top:12px;right:16px}
 }
 </style>
 </head>
