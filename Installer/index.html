@@ -426,14 +426,17 @@ async function fetchOrPickFirmware(){
       const d=Array.isArray(arr)?arr[0]:arr;
       const a=d&&d.assets&&d.assets.find(a=>a.name.includes('dm32')&&a.name.endsWith('.bin'));
       if(a){
-        log('← '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB)');
-        const resp=await fetch(a.browser_download_url);
+        log('← '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB) — downloading…');
+        const resp=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases/assets/'+a.id,
+          {headers:{Accept:'application/octet-stream'},redirect:'follow'});
+        if(!resp.ok)throw new Error('asset HTTP '+resp.status);
         const buf=await resp.arrayBuffer();
+        log('← download complete');
         return new Uint8Array(buf);
       }
     }
-  }catch(_){}
-  log('No release found — pick a local .bin file:');
+  }catch(e){log('⚠ auto-fetch: '+e.message,'warn');}
+  log('No GitHub release found — pick a local .bin file:');
   return pickFileWithButton();
 }
 function pickFileWithButton(){
