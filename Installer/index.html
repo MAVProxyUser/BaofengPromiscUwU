@@ -196,6 +196,47 @@ body{
 
   .pick-fw-btn{margin:6px 0;padding:8px 18px;background:#e8559a;color:#fff;border:none;border-radius:8px;font-size:.9rem;cursor:pointer;font-family:inherit;}
   .pick-fw-btn:hover{background:#c03a7f;}
+
+/* ===== MOBILE ===== */
+@media(max-width:640px){
+  /* Phase 1: stack art above content */
+  #p1{flex-direction:column}
+  #p1 .art-col{
+    flex:0 0 170px;min-height:0;
+    background:radial-gradient(ellipse at 50% 60%,#2d0a2e 0%,#180d28 60%,#06080C 100%);
+  }
+  #p1 .art-col::after{background:linear-gradient(to bottom,transparent 60%,var(--bg) 100%)}
+  #p1 .art-col::before{width:200px;height:200px}
+  .uwu-face{width:110px;height:110px}
+  .uwu-label{display:none}
+  #p1 .ui-col{padding:16px 20px;gap:14px}
+  .logo-row{flex-wrap:wrap;gap:10px}
+  .repo-qr{display:none}
+  .senpai-line{font-size:clamp(18px,6vw,26px)}
+  .senpai-jp{font-size:11px}
+  .steps{padding:10px 14px;gap:6px}
+  .steps p{font-size:11.5px}
+  #connectBtn{padding:14px 20px;font-size:14px}
+  .connect-note{font-size:11px}
+
+  /* Phase 2: drop art image, full-width log */
+  .flash-art{display:none}
+  #p2 .flash-overlay{padding:0 12px 12px}
+  .flash-header{padding:10px 0}
+  .flash-header .caption{font-size:13px}
+  .flash-header .dev-info{font-size:11px}
+  .log-box{font-size:11px}
+  .phase-steps{gap:4px;flex-wrap:wrap}
+  .pstep{font-size:9px;padding:3px 7px}
+
+  /* Phase 3: single column, hide art */
+  #p3{flex-direction:column}
+  #p3 .done-art{display:none}
+  #p3 .done-left{padding:28px 20px;gap:20px}
+  .demon-time{font-size:clamp(52px,16vw,80px)}
+  .done-btns{flex-direction:column}
+  #flashAgainBtn,.done-secondary{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
