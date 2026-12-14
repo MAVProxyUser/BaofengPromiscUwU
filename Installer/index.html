@@ -193,6 +193,9 @@ body{
 .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .particle{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--pink);opacity:0;animation:drift linear infinite}
 @keyframes drift{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.6}90%{opacity:.3}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+  .pick-fw-btn{margin:6px 0;padding:8px 18px;background:#e8559a;color:#fff;border:none;border-radius:8px;font-size:.9rem;cursor:pointer;font-family:inherit;}
+  .pick-fw-btn:hover{background:#c03a7f;}
 </style>
 </head>
 <body>
@@ -393,8 +396,8 @@ async function startConnect(){
     await port.setSignals({requestToSend:false,dataTerminalReady:false});
     reader=port.readable.getReader();writer=port.writable.getWriter();serialBytes=[];serialWaiters=[];serialError=null;readPump=pumpSerial();
     log('⚡ port open');setProgress(2,'Handshake…','step-verify');markStep('step-connect');
-    log('Select firmware .bin file…');
-    const fw=checkFirmware(await pickFile());log('← firmware: '+fw.length+' bytes');
+    log('⬇ Looking for latest firmware…','dim');
+    const fw=checkFirmware(await fetchOrPickFirmware());log('← firmware: '+fw.length+' bytes');
     setProgress(4,'Verifying…','step-verify');markStep('step-verify');
     await hello();
     setProgress(5,'Flashing…','step-write');await install(fw);markStep('step-write');
@@ -415,7 +418,39 @@ async function startConnect(){
     try{if(port){await port.close();port=null;}}catch(_){}
   }
 }
-function pickFile(){return new Promise((resolve,reject)=>{const inp=document.createElement('input');inp.type='file';inp.accept='.bin';inp.onchange=()=>{const f=inp.files[0];if(!f)return reject(new Error('no file'));const r=new FileReader();r.onload=()=>resolve(new Uint8Array(r.result));r.onerror=()=>reject(r.error);r.readAsArrayBuffer(f);};inp.click();});}
+async function fetchOrPickFirmware(){
+  try{
+    const r=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases/latest');
+    if(r.ok){
+      const d=await r.json();
+      const a=d.assets&&d.assets.find(a=>a.name.endsWith('.bin'));
+      if(a){
+        log('← release '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB)');
+        const resp=await fetch(a.browser_download_url);
+        const buf=await resp.arrayBuffer();
+        return new Uint8Array(buf);
+      }
+    }
+  }catch(_){}
+  log('No release found — pick a local .bin file:');
+  return pickFileWithButton();
+}
+function pickFileWithButton(){
+  return new Promise((resolve,reject)=>{
+    const btn=document.createElement('button');
+    btn.className='pick-fw-btn';btn.textContent='\ud83d\udcc1 Choose .bin file';
+    const inp=document.createElement('input');inp.type='file';inp.accept='.bin';inp.style.display='none';
+    document.body.appendChild(inp);
+    btn.onclick=()=>inp.click();
+    inp.onchange=()=>{
+      const f=inp.files[0];
+      if(!f)return reject(new Error('no file selected'));
+      btn.remove();inp.remove();
+      const r=new FileReader();r.onload=()=>resolve(new Uint8Array(r.result));r.onerror=()=>reject(r.error);r.readAsArrayBuffer(f);
+    };
+    logBox.appendChild(btn);logBox.scrollTop=logBox.scrollHeight;
+  });
+}
 function cancel(){cancelled=true;}
 function reset(){logBox.innerHTML='';setProgress(0,'','');goPhase('p1');}
 
