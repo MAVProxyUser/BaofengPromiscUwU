@@ -420,23 +420,18 @@ async function startConnect(){
 }
 async function fetchOrPickFirmware(){
   try{
-    const r=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases?per_page=1');
-    if(r.ok){
-      const arr=await r.json();
-      const d=Array.isArray(arr)?arr[0]:arr;
-      const a=d&&d.assets&&d.assets.find(a=>a.name.includes('dm32')&&a.name.endsWith('.bin'));
-      if(a){
-        log('← '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB) — downloading…');
-        const resp=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases/assets/'+a.id,
-          {headers:{Accept:'application/octet-stream'},redirect:'follow'});
-        if(!resp.ok)throw new Error('asset HTTP '+resp.status);
-        const buf=await resp.arrayBuffer();
-        log('← download complete');
-        return new Uint8Array(buf);
-      }
+    const mf=await fetch('firmware.json');
+    if(mf.ok){
+      const {version,file}=await mf.json();
+      log('← '+version+': '+file+' — downloading…');
+      const resp=await fetch(file);
+      if(!resp.ok)throw new Error('firmware HTTP '+resp.status);
+      const buf=await resp.arrayBuffer();
+      log('← download complete ('+Math.round(buf.byteLength/1024)+' KB)');
+      return new Uint8Array(buf);
     }
   }catch(e){log('⚠ auto-fetch: '+e.message,'warn');}
-  log('No GitHub release found — pick a local .bin file:');
+  log('No bundled firmware — pick a local .bin file:');
   return pickFileWithButton();
 }
 function pickFileWithButton(){
