@@ -19,6 +19,7 @@ __pycache__/
 # Small exact payload bytes are source fixtures, unlike generated IQ waveforms.
 !payloads/*.bin
 !payloads/**/*.bin
+!Installer/*.bin
 
 # Small physical receive-ring proof.
 !proofs/*.bin
