@@ -423,7 +423,7 @@ async function fetchOrPickFirmware(){
     const r=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases/latest');
     if(r.ok){
       const d=await r.json();
-      const a=d.assets&&d.assets.find(a=>a.name.endsWith('.bin'));
+      const a=d.assets&&d.assets.find(a=>a.name.includes('dm32')&&a.name.endsWith('.bin'));
       if(a){
         log('← release '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB)');
         const resp=await fetch(a.browser_download_url);
