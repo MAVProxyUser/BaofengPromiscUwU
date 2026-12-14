@@ -1,0 +1,36 @@
+{
+  "moan": {
+    "file": "moan-049-dmr2.bin",
+    "sha256": "692b52e26cf31a6be7e35c4c7ea9424149d28716c9f232ccd9a9946fd0783ec7",
+    "records": 240,
+    "format": "DMR2 decoded modem records"
+  },
+  "groan": {
+    "file": "groan-049-dmr2.bin",
+    "sha256": "b98a056de135a0177602948753d6df4d927883b8dd7fa9db4a151c4ce8519d03",
+    "records": 180,
+    "format": "DMR2 decoded modem records"
+  },
+  "stock_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
+  "source": "Captures from the running sender in two-radio QEMU; validate a rebuilt sender with tools/verify_packet_contract.py.",
+  "groan_table_sha256": "c885017b2c2dd21ec218e60aa8fd4dfc3c1596a1feadf75a31f6a635e2c08070",
+  "cps_table_sha256": "78e06968ac646908e3f4788f58a541f681efc3c1d93171684bd2f7baac821339",
+  "cps-uwu": {
+    "file": "cps-uwu-049-dmr2.bin",
+    "sha256": "1c82fb5479683a391a22285c0a05e965c52708201c05490164d2bb93f97ea1cf",
+    "records": 180,
+    "format": "DMR2 decoded modem records"
+  },
+  "cps-uwu-moan": {
+    "file": "cps-uwu-moan-049-dmr2.bin",
+    "sha256": "43a7b556d577c310304d457cd6eb9925c7e37d9e3e92bf064cd12d47b1b4b7be",
+    "records": 180,
+    "format": "DMR2 decoded modem records"
+  },
+  "cps-uwu-groan": {
+    "file": "cps-uwu-groan-049-dmr2.bin",
+    "sha256": "7d26c9c1bcdd87fa409e50778e4d1727cb655e3e16a6be1c568a9f954040292e",
+    "records": 180,
+    "format": "DMR2 decoded modem records"
+  }
+}

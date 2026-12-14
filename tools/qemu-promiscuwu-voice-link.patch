@@ -1,0 +1,96 @@
+--- a/hw/misc/dm32_sysreg.c
++++ b/hw/misc/dm32_sysreg.c
+@@ -140,8 +140,8 @@
+     bool pcm_clock;
+     int link_fd;
+     struct sockaddr_in link_peer;
+-    uint8_t link_pending[36];
+-    uint8_t link_rx_fifo[512][36];
++    uint8_t link_pending[36], link_voice[48];
++    uint8_t link_rx_fifo[512][48];
+     unsigned link_rx_head, link_rx_count;
+     QEMUTimer *link_rx_timer;
+     bool link_tx_pending, link_voice_pending;
+@@ -235,15 +235,31 @@
+              (s->reg[0x384 / 4] & 15) != b[8])) {
+             goto next;
+         }
+-        address_space_write(&address_space_memory, 0x160004b0,
+-                            MEMTXATTRS_UNSPECIFIED, b + 12, b[11]);
+-        s->reg[0x390 / 4] = 2u | ((uint32_t)b[8] << 4) |
+-                            ((uint32_t)b[10] << 8) |
+-                            ((uint32_t)(b[9] & 1) << 19);
++        bool voice = b[3] == '3';
++        uint32_t cause = 8;
++        if (voice) {
++            /* A native 27-byte AMBE burst. The modem completes embedded LC
++             * on burst E; expose the actual transmitter LC to late entry. */
++            address_space_write(&address_space_memory, 0x16000960,
++                                MEMTXATTRS_UNSPECIFIED, b + 12, 27);
++            if (b[10] == 4) {
++                address_space_write(&address_space_memory, 0x160004b0,
++                                    MEMTXATTRS_UNSPECIFIED, b + 39, 9);
++                cause |= 4;
++            }
++            s->reg[0x390 / 4] = (b[10] == 0 ? 1u : 0u) |
++                               ((uint32_t)(b[10] + 1) << 12);
++        } else {
++            address_space_write(&address_space_memory, 0x160004b0,
++                                MEMTXATTRS_UNSPECIFIED, b + 12, b[11]);
++            s->reg[0x390 / 4] = 2u | ((uint32_t)b[10] << 8);
++        }
++        s->reg[0x390 / 4] |= ((uint32_t)b[8] << 4) |
++                             ((uint32_t)(b[9] & 1) << 19);
+         s->reg[0x41c / 4] = (s->reg[0x41c / 4] & ~(1u << 30)) |
+                            ((uint32_t)(b[9] & 1) << 30);
+         qemu_set_irq(s->rxslot_irq, 1);
+-        dm32_link_irq(s, 8);
++        dm32_link_irq(s, cause);
+         mlog(s, "[link] RX hz=%u cc=%u slot=%u type=%u bytes=%u\n",
+              hz, b[8], b[9] + 1, b[10], b[11]);
+     }
+@@ -257,15 +273,17 @@
+ static void dm32_link_receive(void *opaque)
+ {
+     DM32SysregState *s = opaque;
+-    uint8_t b[37];
++    uint8_t b[49];
+     ssize_t n;
+     while ((n = recv(s->link_fd, b, sizeof(b), 0)) > 0) {
+-        if (n != 36 || memcmp(b, "DMR2", 4) || b[11] > 24 ||
+-            s->link_rx_count == 512) {
++        bool data = n == 36 && !memcmp(b, "DMR2", 4) && b[11] <= 24;
++        bool voice = n == 48 && !memcmp(b, "DMR3", 4) && b[10] < 6 && b[11] == 27;
++        if ((!data && !voice) || s->link_rx_count == 512) {
+             continue;
+         }
+-        memcpy(s->link_rx_fifo[(s->link_rx_head + s->link_rx_count) % 512],
+-               b, 36);
++        uint8_t *dst = s->link_rx_fifo[(s->link_rx_head + s->link_rx_count) % 512];
++        memset(dst, 0, 48);
++        memcpy(dst, b, n);
+         if (!s->link_rx_count++) {
+             timer_mod(s->link_rx_timer,
+                       qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 1);
+@@ -382,6 +400,9 @@
+             qemu_set_irq(s->rfrx_irq, 1);
+         }
+         if(s->link_voice_pending){
++            stl_be_p(s->link_voice + 4, dm32_fd6818_frequency_hz());
++            sendto(s->link_fd, s->link_voice, sizeof(s->link_voice), 0,
++                   (void *)&s->link_peer, sizeof(s->link_peer));
+             s->link_voice_pending=false;s->reg[0x408/4]&=~0x80000000u;
+             qemu_set_irq(s->rfrx_irq,1);
+         }
+@@ -652,6 +673,11 @@
+         }
+ 
+         if(s->link_fd>=0 && (cmd&0x80) && (s->reg[0x418/4]&8)){
++            uint8_t *b=s->link_voice;
++            memcpy(b,"DMR3",4);b[8]=s->reg[0x384/4]&15;
++            b[9]=s->link_slot^1;b[10]=(s->reg[0x418/4]>>4)&7;b[11]=27;
++            address_space_read(&address_space_memory,0x16000960,MEMTXATTRS_UNSPECIFIED,b+12,27);
++            address_space_read(&address_space_memory,0x16000000,MEMTXATTRS_UNSPECIFIED,b+39,9);
+             s->link_voice_pending=true;
+             qemu_set_irq(s->rftx_irq,1);
+         }

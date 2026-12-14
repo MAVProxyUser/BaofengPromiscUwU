@@ -1,0 +1,21 @@
+{
+  "decoder": "zxing-cpp",
+  "version": "3.2.1",
+  "images": [
+    {
+      "file": "RepoQRCode.png",
+      "sha256": "60b9e89ad64a78398cb4a5c5c59f74a94b8348e6d621565595def2130b3711e9",
+      "decoded": [
+        "https://github.com/MAVProxyUser/BaofengPromiscUwU"
+      ]
+    },
+    {
+      "file": "payloads/qr-code/expected.png",
+      "sha256": "a66e9c18c08ee83555edcf14b8f3d8daec4f1255fc0e3cde7fa074bcc39e4c43",
+      "decoded": [
+        "https://github.com/MAVProxyUser/BaofengPromiscUwU"
+      ]
+    }
+  ],
+  "resize": "nearest-neighbor, 216x216, eight-color RGB565 palette"
+}

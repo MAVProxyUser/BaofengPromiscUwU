@@ -1,0 +1,32 @@
+--- a/hw/misc/dm32_sysreg.c
++++ b/hw/misc/dm32_sysreg.c
+@@ -690,7 +690,7 @@
+             if (type == 1 || type == 2) {
+                 dm32_full_lc_parity(b + 12, type == 1 ? 0x96 : 0x99);
+             }
+-            if (type == 6 && !(s->reg[0x418 / 4] & 0x100)) {
++            if ((type == 3 || type == 6) && !(s->reg[0x418 / 4] & 0x100)) {
+                 uint16_t crc = 0;
+                 for (unsigned i = 0; i < 10; i++) {
+                     crc ^= (uint16_t)b[12 + i] << 8;
+@@ -698,7 +698,7 @@
+                         crc = (crc << 1) ^ ((crc & 0x8000) ? 0x1021 : 0);
+                     }
+                 }
+-                stw_be_p(b + 22, crc ^ 0x3333);
++                stw_be_p(b + 22, crc ^ (type == 3 ? 0x5a5a : 0x3333));
+             }
+             s->link_tx_pending = true;
+             qemu_set_irq(s->rftx_irq, 1);
+@@ -720,9 +720,9 @@
+             address_space_read(&address_space_memory,0x16000000,MEMTXATTRS_UNSPECIFIED,lc,9);
+             if(!voice && ((st>>4)&15)==1)dm32_full_lc_parity(payload,0x96);
+             if(!voice && ((st>>4)&15)==2)dm32_full_lc_parity(payload,0x99);
+-            if(!voice && ((st>>4)&15)==6 && !(st&0x100)){
++            if(!voice && (((st>>4)&15)==3 || ((st>>4)&15)==6) && !(st&0x100)){
+                 uint16_t crc=0;for(unsigned i=0;i<10;i++){crc^=(uint16_t)payload[i]<<8;for(unsigned j=0;j<8;j++)crc=(crc<<1)^((crc&0x8000)?0x1021:0);}
+-                stw_be_p(payload+10,crc^0x3333);
++                stw_be_p(payload+10,crc^(((st>>4)&15)==3?0x5a5a:0x3333));
+             }
+             fprintf(s->burst_capture,"{\"t_ns\":%" PRId64 ",\"hz\":%u,\"cc\":%u,\"slot\":%u,\"send_type\":%u,\"sync\":\"%06x%06x\",\"payload\":\"",qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),dm32_fd6818_frequency_hz(),s->reg[0x384/4]&15,s->link_slot,st,s->reg[0x12c/4]&0xffffff,s->reg[0x130/4]&0xffffff);
+             for(unsigned i=0;i<n;i++)fprintf(s->burst_capture,"%02x",payload[i]);

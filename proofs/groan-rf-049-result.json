@@ -1,0 +1,29 @@
+{
+  "capture_sha256": "6adbd2760af0479fc655d5266be39cf58744f78ac3015a49f126713e95e1e532",
+  "decoder_command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/Users/kfinisterre/Desktop/boba-test/BaofengPromiscUwU/build/release/hardware-proof/groan-rf-049/decode:/work",
+    "-w",
+    "/work",
+    "baofeng-dsd-fme:cb579258",
+    "-fs",
+    "-Z",
+    "-i",
+    "discriminator.wav",
+    "-o",
+    "null"
+  ],
+  "plan_sha256": "f289568e1fbfeea8a0a045f8f2d8135fe369666190608207d075039260665284",
+  "source_id": 1234567,
+  "destination_id": 123,
+  "exact_header_seen": true,
+  "decoded_pdus": 180,
+  "confirmed_blocks": 83,
+  "all_83_data_payloads_equal": true,
+  "decoded_payload_sha256": "6c4d28fb8d2a2f456cd665c39b7ecd9bceb01faf024fd2173be873f4dc91a16b",
+  "expected_payload_sha256": "6c4d28fb8d2a2f456cd665c39b7ecd9bceb01faf024fd2173be873f4dc91a16b",
+  "scope": "DSD-FME removes DBSN/CRC9; all ten data bytes of each confirmed block are compared"
+}

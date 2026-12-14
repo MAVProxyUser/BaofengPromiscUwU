@@ -1,0 +1,30 @@
+--- a/target/csky/helper.c
++++ b/target/csky/helper.c
+@@ -266,8 +266,8 @@
+     /* Set the vec in the psr */
+     env->cp0.psr &= ~(0xff << 16);
+     env->cp0.psr |= cs->exception_index << 16;
+-    env->cp0.epsr &= ~(0xff << 16);
+-    env->cp0.epsr |= cs->exception_index << 16;
++    /* EPSR keeps the interrupted context, including its previous vector.
++     * Copying the new vector there makes RTE resume a task in ISR state. */
+     if (cs->exception_index >= 32) {
+         env->intc_signals.isr &= ~0xff;
+         env->intc_signals.isr |= cs->exception_index;
+--- a/hw/misc/dm32_sysreg.c
++++ b/hw/misc/dm32_sysreg.c
+@@ -503,6 +503,14 @@
+     }
+ 
+     switch (off) {
++    case OFF_L2_CONTROL:
++        /* Establishment also starts when the mode changes after SLOTON.
++         * Native firmware keeps RX/TX slots enabled before selecting master. */
++        if ((val & L2_CTRL_TX_MASTER) &&
++            (s->reg[OFF_L2_SLOTON / 4] & L2_SLOTON_TX_ON)) {
++            dm32_slot_start(s);
++        }
++        break;
+     case 0x39c:
+         if (s->link_fd >= 0) {
+             dm32_link_irq(s, 0);

@@ -1,0 +1,1073 @@
+{
+  "mode": "qr-code",
+  "receiver_memory_writes": false,
+  "stock_version": "DM32.01.01.049",
+  "expected_reply_hex": "0655775521557755",
+  "stock_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
+  "receiver_application_sha256": "471bab20c75ec498913cbba8d48d4ccc6e484f8cf199850b7d235d65b867b47a",
+  "sender_version": {
+    "proto": "1",
+    "view": "5",
+    "git": "open25-classic-promiscuwu-moan-6373a41a",
+    "git_time": "1795307532",
+    "board": "DM-32UV",
+    "features": "DMR,DMR_PRIVACY,DMR_TALKER_ALIAS,DMR_DATA_CORE,DMR_SIGNALING,IDDB_COMPACT,VFO,VFO_DMR,DIAG,UI_SETTINGS,CHANNEL_LIST,CRASH_LOG,SCAN,BEEP,CPS_FAST,DEBUGLINK,HOSTLINK",
+    "codec": "dm32-049",
+    "display": "240x320x4",
+    "inset": "5,5,10,10",
+    "uptime_ms": "5134397",
+    "req_max": "64",
+    "reply_max": "1024",
+    "inject_max_ms": "10000",
+    "start": "en",
+    "preset": "custom"
+  },
+  "power": {
+    "power": "4",
+    "power_name": "H",
+    "tx_drive": "1641/1824/2352/2736/2992",
+    "pa_keyup": "650/520/600/1500/400/500/0"
+  },
+  "source_identity": {
+    "before": 7035107,
+    "after": 7035107,
+    "changed": false
+  },
+  "reset": {
+    "before": {
+      "magic": 843530820,
+      "ver_size": 14942210,
+      "build_id": 511728969,
+      "flags": 2215,
+      "boot_count": 47,
+      "reset_count": 26,
+      "wdt_fixups": 26,
+      "cold": 0,
+      "halt": 65536,
+      "fault_seq": 2,
+      "ev_seq": 50,
+      "events_n": 16,
+      "os_tick": 28227,
+      "tcb_cur": 273172,
+      "vec_mask": 4294967166,
+      "svc_stack_used": 140,
+      "flt_stack_used": 0,
+      "canary_bad": 0,
+      "frames": 2,
+      "bad_cksum": 0,
+      "rx_timeouts": 0,
+      "junk": 28,
+      "probe_faults": 0,
+      "hook_slow": 54,
+      "tick_calls": 28226,
+      "events": 1,
+      "halts": 0,
+      "nest_count": 0,
+      "persist_addr": 327680,
+      "frec_cur_addr": 327744,
+      "frec_prev_addr": 328256,
+      "events_addr": 329728,
+      "state_addr": 331776,
+      "shadow_addr": 333824,
+      "shadow_size": 4096,
+      "blob_start": 51250304,
+      "blob_end": 51260152,
+      "tramp": 51250304,
+      "fault_entry": 51258952,
+      "max_payload": 512,
+      "cfg_rx_timeout": 400000,
+      "cfg_tick_budget": 1024,
+      "cfg_crit_budget": 64,
+      "cfg_tick_div": 1,
+      "cfg_fault_svc": 1,
+      "geometry": 33570824,
+      "tickhook_ptr": 51258894,
+      "scans": 0,
+      "quiet_until": 0,
+      "last_reset_boot": 46,
+      "uart": 50332929,
+      "claim_reasserts": 1,
+      "last_frame_tick": 28227,
+      "tickhook_rearms": 0,
+      "cfg_uart_claim": 1,
+      "cfg_claim_idle": 0,
+      "dlab_skips": 0,
+      "version": 2,
+      "size": 228,
+      "flag_names": [
+        "blob_ok",
+        "fault_capture",
+        "tick_hook",
+        "prev_record",
+        "canary_ok",
+        "uart_claimed"
+      ],
+      "halt_mode": 0,
+      "halt_reason": 0,
+      "svc_ctx": 1,
+      "uart_claimed": 1,
+      "uart_ier_saved": 5,
+      "uart_ier": 0,
+      "uart_lcr": 3
+    },
+    "after": {
+      "magic": 843530820,
+      "ver_size": 14942210,
+      "build_id": 511728969,
+      "flags": 3239,
+      "boot_count": 48,
+      "reset_count": 27,
+      "wdt_fixups": 27,
+      "cold": 0,
+      "halt": 65536,
+      "fault_seq": 2,
+      "ev_seq": 51,
+      "events_n": 16,
+      "os_tick": 415,
+      "tcb_cur": 273172,
+      "vec_mask": 4294967166,
+      "svc_stack_used": 140,
+      "flt_stack_used": 0,
+      "canary_bad": 0,
+      "frames": 2,
+      "bad_cksum": 0,
+      "rx_timeouts": 0,
+      "junk": 0,
+      "probe_faults": 0,
+      "hook_slow": 26,
+      "tick_calls": 414,
+      "events": 1,
+      "halts": 0,
+      "nest_count": 0,
+      "persist_addr": 327680,
+      "frec_cur_addr": 327744,
+      "frec_prev_addr": 328256,
+      "events_addr": 329728,
+      "state_addr": 331776,
+      "shadow_addr": 333824,
+      "shadow_size": 4096,
+      "blob_start": 51250304,
+      "blob_end": 51260152,
+      "tramp": 51250304,
+      "fault_entry": 51258952,
+      "max_payload": 512,
+      "cfg_rx_timeout": 400000,
+      "cfg_tick_budget": 1024,
+      "cfg_crit_budget": 64,
+      "cfg_tick_div": 1,
+      "cfg_fault_svc": 1,
+      "geometry": 33570824,
+      "tickhook_ptr": 51258894,
+      "scans": 0,
+      "quiet_until": 0,
+      "last_reset_boot": 48,
+      "uart": 50332929,
+      "claim_reasserts": 1,
+      "last_frame_tick": 415,
+      "tickhook_rearms": 0,
+      "cfg_uart_claim": 1,
+      "cfg_claim_idle": 0,
+      "dlab_skips": 0,
+      "version": 2,
+      "size": 228,
+      "flag_names": [
+        "blob_ok",
+        "fault_capture",
+        "tick_hook",
+        "prev_record",
+        "canary_ok",
+        "wdt_fixed",
+        "uart_claimed"
+      ],
+      "halt_mode": 0,
+      "halt_reason": 0,
+      "svc_ctx": 1,
+      "uart_claimed": 1,
+      "uart_ier_saved": 5,
+      "uart_ier": 0,
+      "uart_lcr": 3
+    }
+  },
+  "before": {
+    "info": {
+      "magic": 843530820,
+      "ver_size": 14942210,
+      "build_id": 511728969,
+      "flags": 3239,
+      "boot_count": 48,
+      "reset_count": 27,
+      "wdt_fixups": 27,
+      "cold": 0,
+      "halt": 65536,
+      "fault_seq": 2,
+      "ev_seq": 51,
+      "events_n": 16,
+      "os_tick": 450,
+      "tcb_cur": 273172,
+      "vec_mask": 4294967166,
+      "svc_stack_used": 140,
+      "flt_stack_used": 0,
+      "canary_bad": 0,
+      "frames": 4,
+      "bad_cksum": 0,
+      "rx_timeouts": 0,
+      "junk": 0,
+      "probe_faults": 0,
+      "hook_slow": 28,
+      "tick_calls": 449,
+      "events": 1,
+      "halts": 0,
+      "nest_count": 0,
+      "persist_addr": 327680,
+      "frec_cur_addr": 327744,
+      "frec_prev_addr": 328256,
+      "events_addr": 329728,
+      "state_addr": 331776,
+      "shadow_addr": 333824,
+      "shadow_size": 4096,
+      "blob_start": 51250304,
+      "blob_end": 51260152,
+      "tramp": 51250304,
+      "fault_entry": 51258952,
+      "max_payload": 512,
+      "cfg_rx_timeout": 400000,
+      "cfg_tick_budget": 1024,
+      "cfg_crit_budget": 64,
+      "cfg_tick_div": 1,
+      "cfg_fault_svc": 1,
+      "geometry": 33570824,
+      "tickhook_ptr": 51258894,
+      "scans": 0,
+      "quiet_until": 0,
+      "last_reset_boot": 48,
+      "uart": 50332929,
+      "claim_reasserts": 1,
+      "last_frame_tick": 450,
+      "tickhook_rearms": 0,
+      "cfg_uart_claim": 1,
+      "cfg_claim_idle": 0,
+      "dlab_skips": 0,
+      "version": 2,
+      "size": 228,
+      "flag_names": [
+        "blob_ok",
+        "fault_capture",
+        "tick_hook",
+        "prev_record",
+        "canary_ok",
+        "wdt_fixed",
+        "uart_claimed"
+      ],
+      "halt_mode": 0,
+      "halt_reason": 0,
+      "svc_ctx": 1,
+      "uart_claimed": 1,
+      "uart_ier_saved": 5,
+      "uart_ier": 0,
+      "uart_lcr": 3
+    },
+    "trace": {
+      "magic": 844649044,
+      "headers": 0,
+      "blocks": 0,
+      "last_before": 0,
+      "last_tick": 0,
+      "last_after": 0,
+      "copies": 0,
+      "dispatch_calls": 0
+    },
+    "dispatch": {
+      "type_status_counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "last_args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_wire_hex": "000000000000000000000000",
+      "header_seen": 0,
+      "last_header_hex": "000000000000000000000000",
+      "last_header_args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "l2_rx_status": 0,
+      "l2_config": 0,
+      "last_dispatch_frequency_hz": 0
+    },
+    "counter": 0,
+    "tick": 499,
+    "idle_hook": 0,
+    "led_count": 9774660,
+    "gpio": 4100,
+    "frequency_hz": 145525000,
+    "own_id": 123,
+    "cc": 1,
+    "regs": {
+      "svc_ctx": 1,
+      "cr": [
+        [
+          0,
+          0,
+          2147483904
+        ],
+        [
+          1,
+          0,
+          65536
+        ],
+        [
+          2,
+          0,
+          2147483968
+        ],
+        [
+          4,
+          0,
+          65952
+        ],
+        [
+          13,
+          0,
+          76550403
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          151519232
+        ],
+        [
+          21,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          0
+        ]
+      ],
+      "hook_ctx": [
+        2147483968,
+        2147483904,
+        36909,
+        0,
+        271848,
+        271636,
+        2147483968,
+        0,
+        0,
+        0,
+        0,
+        0,
+        97,
+        0,
+        271596,
+        66130,
+        2147483905
+      ],
+      "os": [
+        [
+          271616,
+          273172
+        ],
+        [
+          272080,
+          526
+        ],
+        [
+          272088,
+          0
+        ],
+        [
+          271636,
+          1330605
+        ],
+        [
+          272052,
+          51258894
+        ],
+        [
+          402656204,
+          0
+        ]
+      ]
+    },
+    "fault": null
+  },
+  "sender_after": {
+    "version": {
+      "proto": "1",
+      "view": "5",
+      "git": "open25-classic-promiscuwu-moan-6373a41a",
+      "git_time": "1795307532",
+      "board": "DM-32UV",
+      "features": "DMR,DMR_PRIVACY,DMR_TALKER_ALIAS,DMR_DATA_CORE,DMR_SIGNALING,IDDB_COMPACT,VFO,VFO_DMR,DIAG,UI_SETTINGS,CHANNEL_LIST,CRASH_LOG,SCAN,BEEP,CPS_FAST,DEBUGLINK,HOSTLINK",
+      "codec": "dm32-049",
+      "display": "240x320x4",
+      "inset": "5,5,10,10",
+      "uptime_ms": "5521215",
+      "req_max": "64",
+      "reply_max": "1024",
+      "inject_max_ms": "10000",
+      "start": "en",
+      "preset": "custom"
+    },
+    "core": {
+      "section": "core",
+      "view": "5",
+      "state": "idle",
+      "tx_deny": "none",
+      "can_tx": "1",
+      "txlim": "list",
+      "txlim.n": "2",
+      "txlim.refused": "0",
+      "txlim.last_hz": "0",
+      "mode": "dmr",
+      "am": "0",
+      "bcast": "0",
+      "bcast_fault": "0",
+      "bcast_khz": "0",
+      "vfo": "1",
+      "vfo_index": "0",
+      "zone_index": "0",
+      "zone_pos": "7",
+      "zone_size": "16",
+      "zone_count": "1",
+      "zone_name": "All channels",
+      "channel_number": "0",
+      "channel_name": "VFO",
+      "rx_hz": "145525000",
+      "tx_hz": "145525000",
+      "power": "4",
+      "power_name": "H",
+      "power_count": "5",
+      "power_names": "L-/L/M/M+/H",
+      "tx_drive": "1641/1824/2352/2736/2992",
+      "pa_keyup": "650/520/600/1500/400/500/0",
+      "pa_keyup.limits": "1580/4095",
+      "pa_keyup.last": "2992/2992/1120/500/500/2992/1824",
+      "bands": "136000000-174000000,400000000-480000000,764000000-776000000,794000000-806000000,806000000-824000000,851000000-870000000,16000000-65000000,174000000-400000000,480000000-740000000",
+      "temporary": "0",
+      "temp": "0x00",
+      "squelch": "0",
+      "monitor": "0",
+      "tone_ok": "1",
+      "rssi_dbm": "-114",
+      "noise": "90",
+      "tx_elapsed_ms": "12470",
+      "tot_s": "180",
+      "last_rx_ms": "5420702",
+      "last_tx_ms": "5422132",
+      "tx_auto": "1",
+      "wakes": "0",
+      "vfo_step_hz": "25000",
+      "vfo_drop": "0",
+      "codeplug": "open-firmware",
+      "hotspot": "0",
+      "req_handled": "300",
+      "req_dropped": "0",
+      "ch_read_errors": "0",
+      "serial": "6688"
+    },
+    "dmr": {
+      "section": "dmr",
+      "dmr.built": "1",
+      "dmr.active": "1",
+      "dmr.codec": "1",
+      "dmr.killed": "0",
+      "voice.tx_mic_peak": "0",
+      "voice.tx_test": "0",
+      "voice.enc_options": "0x3",
+      "voice.enc_supported": "0x7",
+      "voice.enc_flags": "0x1840",
+      "dmr.state": "idle",
+      "dmr.phase": "idle",
+      "dmr.tx_error": "ok",
+      "dmr.own_id": "7035107",
+      "dmr.cc": "1",
+      "dmr.ts": "1",
+      "dmr.rx_cc": "0",
+      "dmr.rx_ts": "0",
+      "dmr.tx_alias": "",
+      "dmr.rmo": "0",
+      "dmr.repeater_up": "0",
+      "dmr.sfr_role": "0",
+      "dmr.sfr_rpt": "0",
+      "dmr.sfr_rx": "0",
+      "dmr.sfr_cwid": "0",
+      "dmr.sfr_cw": "0",
+      "dmr.sfr_cwid_sent": "0",
+      "dmr.sfr_cwid_cut": "0",
+      "dmr.target_id": "1",
+      "dmr.target_private": "0",
+      "dmr.target_name": "",
+      "dmr.reply_active": "0",
+      "dmr.reply_s": "0",
+      "dmr.hear_all": "0",
+      "dmr.hear_all_latch": "0",
+      "dmr.focus_id": "0",
+      "dmr.focus_private": "0",
+      "dmr.one_shot": "0",
+      "dmr.target_manual": "0",
+      "dmr.privacy": "0",
+      "dmr.alias_tx": "0",
+      "dmr.gps_tx_channel": "0",
+      "dmr.underruns": "0",
+      "dmr.modem_stalls": "0",
+      "dmr.modem_stuck": "0",
+      "voice.tx_mic_level_db": "0",
+      "voice.tx_mic_spread_db": "0",
+      "voice.tx_mic_zc": "0",
+      "voice.tx_mic_blocks": "0"
+    },
+    "features": {
+      "section": "dmr_stats",
+      "call.rx_calls": "0",
+      "call.rx_calls_played": "0",
+      "call.rx_late_entries": "0",
+      "call.rx_calls_resumed": "0",
+      "call.rx_voice_bursts": "0",
+      "call.rx_lost_frames": "0",
+      "call.rx_dup_dropped": "0",
+      "call.rx_enc_dropped": "0",
+      "call.rx_term_dropped": "0",
+      "call.rx_sfr_dup": "0",
+      "call.rx_sfr_direct": "0",
+      "call.rx_sfr_held": "0",
+      "call.rx_sfr_fixed": "0",
+      "call.tx_calls": "0",
+      "call.tx_denied": "0",
+      "call.tx_underruns": "0",
+      "call.evq_overflows": "0",
+      "call.rx_private_calls": "0",
+      "call.rx_emergency_calls": "0",
+      "call.rx_encrypted_calls": "0",
+      "call.rx_pi_headers": "0",
+      "call.rx_alias_complete": "0",
+      "call.tx_alias_lcs": "0",
+      "call.rx_gps": "0",
+      "call.tx_gps_lcs": "0",
+      "call.rx_in_tx": "0",
+      "call.rx_bs_in_tx": "0",
+      "call.tx_rpt_drops": "0",
+      "call.tx_wake_lost": "0",
+      "voice.rx_in": "0",
+      "voice.rx_frames": "0",
+      "voice.rx_concealed": "0",
+      "voice.rx_silence": "0",
+      "voice.rx_calls": "0",
+      "voice.rx_queue_max": "0",
+      "voice.rx_bad": "0",
+      "voice.rx_lost": "0",
+      "voice.rx_underruns": "0",
+      "voice.rx_underrun_at": "0",
+      "voice.rx_overflows": "0",
+      "voice.rx_bit_errors": "0",
+      "voice.rx_bad_at": "0,0,0",
+      "voice.tx_frames": "0",
+      "voice.tx_overflows": "0",
+      "voice.rx_peak": "0",
+      "voice.rx_repeats": "0",
+      "voice.tx_repeats": "0"
+    },
+    "ui": {
+      "section": "link",
+      "uptime_ms": "5521579",
+      "ui.screen": "home",
+      "ui.depth": "0",
+      "ui.focus": "0",
+      "ui.count": "0",
+      "ui.locked": "0",
+      "ui.unlock_key": "quick",
+      "ui.banner": "",
+      "ui.toast": "",
+      "ui.query": "",
+      "ui.draws": "10576",
+      "ui.dual": "0",
+      "input.idle_ms": "376884",
+      "ui.backlight": "100",
+      "input.source": "host",
+      "key.first.bit": "18",
+      "key.first.press": "0",
+      "input.raw_keys": "0x00000000",
+      "input.injected": "0x00000000",
+      "input.encoder_total": "0",
+      "input.switch_pos": "-1",
+      "input.enc_detents": "0",
+      "input.enc_transitions": "0",
+      "input.enc_illegal": "0",
+      "input.enc_reversals": "0",
+      "input.enc_steps": "2",
+      "input.enc_irqs": "0",
+      "input.enc_stalls": "0",
+      "input.enc_deferred": "0",
+      "input.long_ms": "600",
+      "input.ptt_downs": "0",
+      "irq.unhandled": "0",
+      "dl.frames": "444",
+      "dl.bad_crc": "0",
+      "dl.too_long": "0",
+      "dl.timeouts": "0"
+    },
+    "state": {
+      "auto_moan": 0,
+      "auto_pending": 0,
+      "auto_resume": 0,
+      "auto_last_id": 0,
+      "auto_last_hz": 0,
+      "recent_n": 0,
+      "moan_req": 0,
+      "moan_voice_state": 0,
+      "meow_state": 0,
+      "groan_profile": 10
+    }
+  },
+  "after": {
+    "info": {
+      "magic": 843530820,
+      "ver_size": 14942210,
+      "build_id": 511728969,
+      "flags": 3239,
+      "boot_count": 48,
+      "reset_count": 27,
+      "wdt_fixups": 27,
+      "cold": 0,
+      "halt": 65536,
+      "fault_seq": 2,
+      "ev_seq": 51,
+      "events_n": 16,
+      "os_tick": 36414,
+      "tcb_cur": 273172,
+      "vec_mask": 4294967166,
+      "svc_stack_used": 140,
+      "flt_stack_used": 0,
+      "canary_bad": 0,
+      "frames": 28,
+      "bad_cksum": 0,
+      "rx_timeouts": 0,
+      "junk": 31,
+      "probe_faults": 0,
+      "hook_slow": 83,
+      "tick_calls": 36413,
+      "events": 1,
+      "halts": 0,
+      "nest_count": 0,
+      "persist_addr": 327680,
+      "frec_cur_addr": 327744,
+      "frec_prev_addr": 328256,
+      "events_addr": 329728,
+      "state_addr": 331776,
+      "shadow_addr": 333824,
+      "shadow_size": 4096,
+      "blob_start": 51250304,
+      "blob_end": 51260152,
+      "tramp": 51250304,
+      "fault_entry": 51258952,
+      "max_payload": 512,
+      "cfg_rx_timeout": 400000,
+      "cfg_tick_budget": 1024,
+      "cfg_crit_budget": 64,
+      "cfg_tick_div": 1,
+      "cfg_fault_svc": 1,
+      "geometry": 33570824,
+      "tickhook_ptr": 51258894,
+      "scans": 0,
+      "quiet_until": 0,
+      "last_reset_boot": 48,
+      "uart": 50332929,
+      "claim_reasserts": 1,
+      "last_frame_tick": 36414,
+      "tickhook_rearms": 0,
+      "cfg_uart_claim": 1,
+      "cfg_claim_idle": 0,
+      "dlab_skips": 0,
+      "version": 2,
+      "size": 228,
+      "flag_names": [
+        "blob_ok",
+        "fault_capture",
+        "tick_hook",
+        "prev_record",
+        "canary_ok",
+        "wdt_fixed",
+        "uart_claimed"
+      ],
+      "halt_mode": 0,
+      "halt_reason": 0,
+      "svc_ctx": 1,
+      "uart_claimed": 1,
+      "uart_ier_saved": 5,
+      "uart_ier": 0,
+      "uart_lcr": 3
+    },
+    "trace": {
+      "magic": 844649044,
+      "headers": 73,
+      "blocks": 2410,
+      "last_before": 25614,
+      "last_tick": 27724,
+      "last_after": 25614,
+      "copies": 1639,
+      "dispatch_calls": 6055
+    },
+    "dispatch": {
+      "type_status_counts": [
+        [
+          3073,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          374,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          85,
+          0
+        ],
+        [
+          0,
+          0,
+          2523,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "last_args": [
+        0,
+        0,
+        279412900,
+        27762
+      ],
+      "last_wire_hex": "1f00000000c8c2030000c71d",
+      "header_seen": 85,
+      "last_header_hex": "1f00000000c8c2030000c71d",
+      "last_header_args": [
+        6,
+        2,
+        2885138,
+        27730
+      ],
+      "l2_rx_status": 279412900,
+      "l2_config": 1,
+      "last_dispatch_frequency_hz": 145525000
+    },
+    "counter": 0,
+    "tick": 36577,
+    "idle_hook": 352756,
+    "led_count": 3640962560,
+    "gpio": 4100,
+    "frequency_hz": 145525000,
+    "own_id": 123,
+    "cc": 1,
+    "regs": {
+      "svc_ctx": 1,
+      "cr": [
+        [
+          0,
+          0,
+          2147483904
+        ],
+        [
+          1,
+          0,
+          65536
+        ],
+        [
+          2,
+          0,
+          2147483968
+        ],
+        [
+          4,
+          0,
+          65952
+        ],
+        [
+          13,
+          0,
+          285212672
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          151519232
+        ],
+        [
+          21,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          0
+        ]
+      ],
+      "hook_ctx": [
+        2147483968,
+        2147483904,
+        16894,
+        0,
+        271848,
+        271636,
+        2147483968,
+        0,
+        0,
+        0,
+        0,
+        0,
+        97,
+        0,
+        271596,
+        66130,
+        2147483905
+      ],
+      "os": [
+        [
+          271616,
+          273172
+        ],
+        [
+          272080,
+          36646
+        ],
+        [
+          272088,
+          0
+        ],
+        [
+          271636,
+          92654402
+        ],
+        [
+          272052,
+          51258894
+        ],
+        [
+          402656204,
+          0
+        ]
+      ]
+    },
+    "fault": null
+  },
+  "cps_tx": 354304,
+  "qr_draws": 9,
+  "qr_image_hash": 3601641263,
+  "compressed_sha256": "85e4836b111b6e89903a841a8416f22c044e6e1026ad5a916c98e1ddde70b314",
+  "artwork_source_sha256": "60b9e89ad64a78398cb4a5c5c59f74a94b8348e6d621565595def2130b3711e9",
+  "memory_checks_passed": true,
+  "dbg2_quiet_ticks": 1800,
+  "query_attempts_hex": [
+    "0655775521557755"
+  ],
+  "reply_hex": "0655775521557755",
+  "passed": true
+}

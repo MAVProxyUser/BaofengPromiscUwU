@@ -1,0 +1,135 @@
+diff --git a/hw/misc/dm32_sysreg.c b/hw/misc/dm32_sysreg.c
+index 2569cdb..931e339 100644
+--- a/hw/misc/dm32_sysreg.c
++++ b/hw/misc/dm32_sysreg.c
+@@ -135,14 +135,19 @@ struct DM32SysregState {
+ 
+     QEMUTimer *slot_timer;
+     qemu_irq   txslot_irq;      /* to PIC source 30 */
+-    qemu_irq   system_irq, rxslot_irq, rftx_irq, rfrx_irq;
++    qemu_irq   system_irq, rxslot_irq, rftx_irq, rfrx_irq, pcm_irq;
++    QEMUTimer *pcm_timer;
++    bool pcm_clock;
+     int link_fd;
+     struct sockaddr_in link_peer;
+     uint8_t link_pending[36];
+     uint8_t link_rx_fifo[512][36];
+     unsigned link_rx_head, link_rx_count;
+     QEMUTimer *link_rx_timer;
+-    bool link_tx_pending;
++    bool link_tx_pending, link_voice_pending;
++    FILE *burst_capture;
++    uint8_t capture_voice[27],capture_lc[9];
++    uint32_t capture_send_type,capture_sync_h,capture_sync_l;
+     uint32_t link_slot;
+     bool       counting;        /* slot counter running */
+     /* TX-slot interrupt asserted, awaiting INTERP_CLEAR. */
+@@ -175,6 +180,20 @@ static void mlog(DM32SysregState *s, const char *fmt, ...)
+     fflush(s->log);
+ }
+ 
++/* Native PCM_WR interface: 80 silent microphone samples every 10 ms.
++ * Stored-clip playback replaces these samples inside the unmodified firmware. */
++static void dm32_pcm_tick(void *opaque)
++{
++    DM32SysregState *s=opaque;
++    if (s->reg[0x80/4] & 0x10) {
++        uint8_t silence[160]={0};
++        address_space_write(&address_space_memory,0x18000000,
++                            MEMTXATTRS_UNSPECIFIED,silence,sizeof(silence));
++        qemu_set_irq(s->pcm_irq,1);
++    }
++    timer_mod(s->pcm_timer,qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)+10000000);
++}
++
+ static void dm32_slot_rearm(DM32SysregState *s)
+ {
+     if (s->counting) {
+@@ -261,6 +280,8 @@ static void dm32_link_init(DM32SysregState *s)
+     struct sockaddr_in local = { .sin_family = AF_INET };
+     unsigned long port, peer;
+     char *end;
++    const char *burst_path=getenv("DM32_BURST_CAPTURE");
++    if(burst_path&&*burst_path)s->burst_capture=fopen(burst_path,"w");
+     s->link_fd = -1;
+     if (!bind_s && !peer_s) {
+         return;
+@@ -360,6 +381,10 @@ static void dm32_slot_tick(void *opaque)
+             s->reg[0x408 / 4] &= ~0x80000000u;
+             qemu_set_irq(s->rfrx_irq, 1);
+         }
++        if(s->link_voice_pending){
++            s->link_voice_pending=false;s->reg[0x408/4]&=~0x80000000u;
++            qemu_set_irq(s->rfrx_irq,1);
++        }
+         s->reg[0x41c / 4] = (s->reg[0x41c / 4] & ~(1u << 31)) |
+                            (s->link_slot << 31);
+     }
+@@ -568,6 +593,7 @@ static void dm32_sysreg_write_reg(DM32SysregState *s, hwaddr off,
+         break;
+     }
+     case OFF_INTERP_CLEAR:
++        if (val & 0x10) qemu_set_irq(s->pcm_irq,0);
+         if (s->link_fd >= 0) {
+             if (val & 2) {
+                 qemu_set_irq(s->rxslot_irq, 0);
+@@ -625,6 +651,27 @@ static void dm32_sysreg_write_reg(DM32SysregState *s, hwaddr off,
+             qemu_set_irq(s->rftx_irq, 1);
+         }
+ 
++        if(s->link_fd>=0 && (cmd&0x80) && (s->reg[0x418/4]&8)){
++            s->link_voice_pending=true;
++            qemu_set_irq(s->rftx_irq,1);
++        }
++        if(s->burst_capture && (cmd&0x80)){
++            uint32_t st=s->reg[0x418/4];bool voice=(st&8)!=0;
++            uint8_t payload[27]={0},lc[9]={0};unsigned n=voice?27:12;
++            address_space_read(&address_space_memory,voice?0x16000960:0x16000000,MEMTXATTRS_UNSPECIFIED,payload,n);
++            address_space_read(&address_space_memory,0x16000000,MEMTXATTRS_UNSPECIFIED,lc,9);
++            if(!voice && ((st>>4)&15)==1)dm32_full_lc_parity(payload,0x96);
++            if(!voice && ((st>>4)&15)==2)dm32_full_lc_parity(payload,0x99);
++            if(!voice && ((st>>4)&15)==6 && !(st&0x100)){
++                uint16_t crc=0;for(unsigned i=0;i<10;i++){crc^=(uint16_t)payload[i]<<8;for(unsigned j=0;j<8;j++)crc=(crc<<1)^((crc&0x8000)?0x1021:0);}
++                stw_be_p(payload+10,crc^0x3333);
++            }
++            fprintf(s->burst_capture,"{\"t_ns\":%" PRId64 ",\"hz\":%u,\"cc\":%u,\"slot\":%u,\"send_type\":%u,\"sync\":\"%06x%06x\",\"payload\":\"",qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),dm32_fd6818_frequency_hz(),s->reg[0x384/4]&15,s->link_slot,st,s->reg[0x12c/4]&0xffffff,s->reg[0x130/4]&0xffffff);
++            for(unsigned i=0;i<n;i++)fprintf(s->burst_capture,"%02x",payload[i]);
++            fprintf(s->burst_capture,"\",\"lc\":\"");for(unsigned i=0;i<9;i++)fprintf(s->burst_capture,"%02x",lc[i]);
++            fprintf(s->burst_capture,"\"}\n");fflush(s->burst_capture);
++        }
++
+         if ((cmd == 0x40 || cmd == 0x41) && s->counting) {
+             mlog(s, "[modem] *** TX-ORIGINATE: COMMAND=0x%02x at slot=%u ***\n",
+                  cmd, s->slot_cnt);
+@@ -1290,6 +1337,8 @@ static void dm32_sysreg_reset(DeviceState *dev)
+     DM32SysregState *s = DM32_SYSREG(dev);
+ 
+     timer_del(s->slot_timer);
++    if(s->pcm_clock) timer_mod(s->pcm_timer,qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)+10000000);
++    qemu_set_irq(s->pcm_irq,0);
+     s->counting = false;
+     s->slot_cnt = 0;
+     if (s->irq_pending) {
+@@ -1362,6 +1411,9 @@ static void dm32_sysreg_init(Object *obj)
+     sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->rxslot_irq);
+     sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->rftx_irq);
+     sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->rfrx_irq);
++    sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->pcm_irq);
++    s->pcm_clock=dm32_env_flag("DM32_PCM_CLOCK");
++    s->pcm_timer=timer_new_ns(QEMU_CLOCK_VIRTUAL,dm32_pcm_tick,s);
+ 
+     s->slot_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, dm32_slot_tick, s);
+     if (logpath && *logpath) {
+diff --git a/hw/csky/dm32.c b/hw/csky/dm32.c
+index 2e36167..07d3995 100644
+--- a/hw/csky/dm32.c
++++ b/hw/csky/dm32.c
+@@ -1028,7 +1028,7 @@ static void dm32_init(MachineState *machine)
+      * ISR 0x2c42c.
+      */
+     sysbus_create_varargs("dm32_sysreg", 0x11000000, intc[30], intc[29],
+-                         intc[31], intc[32], intc[33], NULL);
++                         intc[31], intc[32], intc[33], intc[28], NULL);
+ 
+     /*
+      * The DesignWare APB timer at 0x14000000 drives PIC hardware line 1,

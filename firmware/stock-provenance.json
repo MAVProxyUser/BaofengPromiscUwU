@@ -1,0 +1,271 @@
+{
+  "schema": "promiscuwu-stock-provenance/1",
+  "vendor_bucket": "https://baofeng.s3.amazonaws.com/",
+  "images": [
+    {
+      "file": "DM32.00.01.034-0a5ac843a930.bin",
+      "version": "DM32.00.01.034",
+      "bytes": 887908,
+      "md5": "69da108c21579108e6d7575a088b5d61",
+      "sha1": "5f0b8d28232ce6de6fedb0c53305124df6adf98d",
+      "sha256": "0a5ac843a930a619ac0207af37cd2e396e4514dac44fc9ce825dc0c500dd53a5",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/2380f5b759c4a0da1a52266f2686b241c3f7dc69/DM32.00.01.034HRVocoder.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.00.01.037-c3d8c5b1e26a.bin",
+      "version": "DM32.00.01.037",
+      "bytes": 888668,
+      "md5": "5978fbdb0d3a7d3f3ebbad90eda8a748",
+      "sha1": "0befdb515b21900db353eb124ce7eb316d45e928",
+      "sha256": "c3d8c5b1e26a2ec38a6f36525ebb434f1bab9e3089f5ecf5cd37563a96a8830c",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/2380f5b759c4a0da1a52266f2686b241c3f7dc69/DM32.00.01.037HRVocoder.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.00.01.046-f8484c13c994.bin",
+      "version": "DM32.00.01.046",
+      "bytes": 890516,
+      "md5": "bb613eda74adfcb0192d00a1f4bd2cc8",
+      "sha1": "f33275a0227fb8ed839d57d9508a47f934d31c7f",
+      "sha256": "f8484c13c994e920649d7b7bc2b98a98a76cfd0836865e5995a00627fc0c2887",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/2380f5b759c4a0da1a52266f2686b241c3f7dc69/DM32.00.01.046HRVocoder.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.00.01.048-c7c46f9f131f.bin",
+      "version": "DM32.00.01.048",
+      "bytes": 860416,
+      "md5": "b6f4b98d1020aee46bdc2f02eec68e38",
+      "sha1": "c54ef3af524b53a5e5b4b265c2237ca724607b26",
+      "sha256": "c7c46f9f131f062eec29ec8dec12169cae80f2bfb87a1b6f1dfa28debda11c84",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/awkaplan/dm32uv-re/024a0a9ad269f725d24534d355b0f5c975ddb292/data/firmware/DM32.00.01.048.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.032-5ee2cb549792.bin",
+      "version": "DM32.01.01.032",
+      "bytes": 872708,
+      "md5": "d71843a278bfa0a8923103a8a450d516",
+      "sha1": "44f008d492e5cb5e10602ad6216445e2cf4b2c82",
+      "sha256": "5ee2cb549792d5596fa50bb826613cde212e38f58b10b0084fdfd7b6032ec44d",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.032.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.037-249bcd25a021.bin",
+      "version": "DM32.01.01.037",
+      "bytes": 867280,
+      "md5": "ae374e11ae6d5cc39c533ae22f42cce6",
+      "sha1": "91dd7c7042dd4047d366443fb06af4b7939634f8",
+      "sha256": "249bcd25a021bb5e384633232c3a2da5fb5cf0881d08fc4ab573faaf3a1fb28a",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.037.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.039-101dd348b11b.bin",
+      "version": "DM32.01.01.039",
+      "bytes": 868572,
+      "md5": "2ce84547ed926aae698520f6440bcd8f",
+      "sha1": "1a9cd600a87b6dd7f1dd5e9ab5baa0608cc320f5",
+      "sha256": "101dd348b11b21ba67274d40e1b2cc8248863e442c7da0471bc9f7db09f61f6b",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.039.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.040-016962d82b92.bin",
+      "version": "DM32.01.01.040",
+      "bytes": 868588,
+      "md5": "6646926bd699095c5eb84d4823eeb276",
+      "sha1": "0e577b38ab7cf3f935425e5338424e2ead83671f",
+      "sha256": "016962d82b926e489e729abee46b13f97d223f8e97e07fe3b8bcba1dd1e37058",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.040.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.046-ab21bc8dedb2.bin",
+      "version": "DM32.01.01.046",
+      "bytes": 868984,
+      "md5": "9c54e5f8e3078314aa2cf3ab49a3bd53",
+      "sha1": "4e0aefcdb0f97df911706e1421f84bd33c5ab5e5",
+      "sha256": "ab21bc8dedb225a3e48c72e07af029fd0c453f00018f3b83a062fd0b9a3e3049",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.046.bin",
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/4664251c5dd8787e1fbc6c4813dc1dd9a30d1509/Baofeng_DM_32UV_Firmware_046_20250327.zip"
+      ],
+      "official_matches": [
+        {
+          "url": "https://baofeng.s3.amazonaws.com/Baofeng_DM_32UV_Firmware_046_20250327.zip",
+          "member": "Baofeng_DM_32UV_Firmware_046_20250327.zip!DM32_046_20250327.bin",
+          "archive": {
+            "md5": "3d983e81e44dbaf5b8357bc5ebcbaa99",
+            "sha1": "c70389ce126d04b31b74c6bf765ee6509e3ed51e",
+            "sha256": "c7c64285207b085356b4cb0ee66680443e6f313fce2a61b3093ffec1052d6ee9"
+          },
+          "s3_etag": "\"3d983e81e44dbaf5b8357bc5ebcbaa99\"",
+          "image": {
+            "md5": "9c54e5f8e3078314aa2cf3ab49a3bd53",
+            "sha1": "4e0aefcdb0f97df911706e1421f84bd33c5ab5e5",
+            "sha256": "ab21bc8dedb225a3e48c72e07af029fd0c453f00018f3b83a062fd0b9a3e3049"
+          }
+        }
+      ]
+    },
+    {
+      "file": "DM32.01.01.047-7c045763c5b9.bin",
+      "version": "DM32.01.01.047",
+      "bytes": 869748,
+      "md5": "d65423a273d03e24b9bb8578ac7d8e03",
+      "sha1": "0e12557dc7317dfaca7d1f21f1887f89a3b2676f",
+      "sha256": "7c045763c5b98c85836e932d9b4612f2c97fe67f5a4893ff564ecff27cfe1005",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.047.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.01.049-03107b6f600e.bin",
+      "version": "DM32.01.01.049",
+      "bytes": 869688,
+      "md5": "8748373630f3287e47e62baf6edc0501",
+      "sha1": "724e554f31787812c27e0b7332a4eb9e80a395a7",
+      "sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.01.049.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.02.046-1930cbe7c8ae.bin",
+      "version": "DM32.01.02.046",
+      "bytes": 868952,
+      "md5": "22fc3ef8b21d4c25f855d1c6746c5b4f",
+      "sha1": "94c11a8460f108828ab56b05922791c9bf8503c2",
+      "sha256": "1930cbe7c8ae173badff868f5e6f1f754f8601956965696d1de4ce48433cbc93",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.02.046.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.01.L01.048-fda860febfcf.bin",
+      "version": "DM32.01.L01.048",
+      "bytes": 860416,
+      "md5": "4037e585eef130b7424852c43c7a032b",
+      "sha1": "788c0972034dc7df8c3f031aac856ecfff6044e9",
+      "sha256": "fda860febfcf1a234eed7fa73272112891074aac83746e4f8dfe224a2a700f8f",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32.01.L01.048.bin",
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/4664251c5dd8787e1fbc6c4813dc1dd9a30d1509/Baofeng_DM-32_UV_Firmware_20250822.zip"
+      ],
+      "official_matches": [
+        {
+          "url": "https://baofeng.s3.amazonaws.com/Baofeng_DM-32UV_Firmware_v1.01.048.zip",
+          "member": "Baofeng_DM-32UV_Firmware_v1.01.048.zip!Baofeng_DM-32UV_Firmware_v1.01.048/DM32_L01_048_20250821.bin",
+          "archive": {
+            "md5": "33adb09164531945dbe069d4a417772a",
+            "sha1": "91883e484b83c63917a6b1b0aebadabbf7815474",
+            "sha256": "79ee0f41de20231300d6cad1e3d063148cc03c8e3c6d40924fc7198601c6336d"
+          },
+          "s3_etag": "\"33adb09164531945dbe069d4a417772a\"",
+          "image": {
+            "md5": "4037e585eef130b7424852c43c7a032b",
+            "sha1": "788c0972034dc7df8c3f031aac856ecfff6044e9",
+            "sha256": "fda860febfcf1a234eed7fa73272112891074aac83746e4f8dfe224a2a700f8f"
+          }
+        }
+      ]
+    },
+    {
+      "file": "DM32.NRF.01.049-aff6b4dc09dc.bin",
+      "version": "DM32.NRF.01.049",
+      "bytes": 873964,
+      "md5": "57ba332428350184f4efd743fdb33a56",
+      "sha1": "81f72c1960a032acc7604c5912fee516cc20771a",
+      "sha256": "aff6b4dc09dcce45847173defba26e94157cc628af86826e21e5af227bdc52dd",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32_NRF_049_20251017.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.NRF.02.049-a8a5fc80e711.bin",
+      "version": "DM32.NRF.02.049",
+      "bytes": 874028,
+      "md5": "1d6bcafc94a65a262fe5139eb04d4db8",
+      "sha1": "accda4521248ad2e085cb6b2fcdb547e129c5f25",
+      "sha256": "a8a5fc80e7116e8e8c9926f9c5e6d56a72689d70e09db3f0fec57b3a01ec4a31",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/DM32_Fanti_049_20251106.bin"
+      ],
+      "official_matches": []
+    },
+    {
+      "file": "DM32.NRFB.01.050-6e7b9b9379b8.bin",
+      "version": "DM32.NRFB.01.050",
+      "bytes": 872424,
+      "md5": "34b2d1e6c30d8752d884c2f214812750",
+      "sha1": "8f70f28e12c777631007096c363bee984305c80e",
+      "sha256": "6e7b9b9379b88b37a797153fbefe8f00f433c77e7ccda1c170aa397acbf6171e",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/M7OCM/DM-32UV/8adda786178b95120118b154d7609fbb44612e9b/New-Hardware-version-DM32_NRFB_050_20260529.bin"
+      ],
+      "official_matches": []
+    }
+  ],
+  "vendor_audit": {
+    "complete": true,
+    "objects": 240,
+    "non_null_versions": 0,
+    "pages_sha256": [
+      "89b1c76fb1480df30b08aa957bd3fdd7ae31786641b9b940b43e72b69fd4ed4b"
+    ],
+    "version_pages_sha256": [
+      "24605160749cdbaba719d32f4811d3f37aeb0a2f420b9e5a1a0d40056d5362a9"
+    ],
+    "candidates": [
+      {
+        "key": "Baofeng_DM-32UV_Firmware_v1.01.048.zip",
+        "etag": "\"33adb09164531945dbe069d4a417772a\"",
+        "bytes": "659586",
+        "last_modified": "2026-08-27T08:14:42.000Z"
+      },
+      {
+        "key": "Baofeng_DM_32UV_Firmware_046_20250327.zip",
+        "etag": "\"3d983e81e44dbaf5b8357bc5ebcbaa99\"",
+        "bytes": "663100",
+        "last_modified": "2025-05-22T09:26:23.000Z"
+      }
+    ]
+  },
+  "supporting_images": [
+    {
+      "file": "DM32.00.01.048-full-stock.bin",
+      "version": "DM32.00.01.048 complete stock dump",
+      "bytes": 1048576,
+      "md5": "6d7ce8628ad6bba26a2c39a9120cbdba",
+      "sha1": "48f6725f0a68a767bb59a89dff96120bf1dda35f",
+      "sha256": "9b08ce6d8d0b63617d9c1f9548d93ea6008a9ebce5cd36089752f74a62a09716",
+      "mirror_urls": [
+        "https://raw.githubusercontent.com/awkaplan/dm32uv-re/024a0a9ad269f725d24534d355b0f5c975ddb292/data/firmware/patching/progmem_stock_DP570UV_20260926_FULL.bin"
+      ],
+      "official_matches": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "mode": "qr-code",
+  "receiver_memory_writes": false,
+  "stock_version": "DM32.01.01.049",
+  "expected_reply_hex": "0655775521557755",
+  "sender_version": {
+    "proto": "1",
+    "view": "5",
+    "git": "open25-classic-promiscuwu-moan-6373a41a",
+    "git_time": "1795307532",
+    "board": "DM-32UV",
+    "features": "DMR,DMR_PRIVACY,DMR_TALKER_ALIAS,DMR_DATA_CORE,DMR_SIGNALING,IDDB_COMPACT,VFO,VFO_DMR,DIAG,UI_SETTINGS,CHANNEL_LIST,CRASH_LOG,SCAN,BEEP,CPS_FAST,DEBUGLINK,HOSTLINK",
+    "codec": "dm32-049",
+    "display": "240x320x4",
+    "inset": "5,5,10,10",
+    "uptime_ms": "303987",
+    "req_max": "64",
+    "reply_max": "1024",
+    "inject_max_ms": "10000",
+    "start": "en",
+    "preset": "custom"
+  },
+  "power": {
+    "power": "4",
+    "power_name": "H",
+    "tx_drive": "1641/1824/2352/2736/2992",
+    "pa_keyup": "650/520/600/1500/400/500/0"
+  },
+  "source_identity": {
+    "before": 7035107,
+    "after": 7035107,
+    "changed": false
+  },
+  "stock_reset": {
+    "request_hex": "50524f4752414d",
+    "preamble_hex": "ffffffff0c",
+    "attempts_hex": [
+      "06"
+    ],
+    "response_hex": "06",
+    "mode02_hex": "ffffffffffffffff",
+    "confirm_hex": "06",
+    "exit_sent": true,
+    "ack": true,
+    "boot_wait": 6
+  },
+  "reset_reply_hex": "06",
+  "reply_hex": "0655775521557755",
+  "query_observation": {
+    "time": "2026-12-14T15:45:15.801810+00:00",
+    "port": "/dev/cu.usbserial-2120",
+    "event": "query",
+    "request_hex": "50534541524348",
+    "reply_hex": "0655775521557755",
+    "result": "executed"
+  },
+  "stock_flash_receipt": {
+    "stock_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
+    "previous_debug_build_id": 4053406340,
+    "vendor_update_completed": true
+  },
+  "sender_sha256": "8b2000f4c9d3de144702066dd81e940b11a85d181981064fc4b931ae44aaa1d7",
+  "sender_application_sha256": "3f88a08ca684a1d1d4fe6d7283f77c807f38b6379b525406a17da27064dcb0fb",
+  "completion": "ordinary CPS queried after the finite QR batch",
+  "passed": true
+}

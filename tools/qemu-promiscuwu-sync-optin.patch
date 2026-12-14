@@ -1,0 +1,14 @@
+--- a/hw/misc/dm32_sysreg.c
++++ b/hw/misc/dm32_sysreg.c
+@@ -224,6 +224,11 @@
+  * sync is live. No packet, guest RAM, or reassembly state is changed. */
+ static uint8_t dm32_link_phase(DM32SysregState *s)
+ {
++    /* Keep the established decoded-modem boundary by default. Detailed
++     * sync acquisition is an explicit timing experiment. */
++    if (g_strcmp0(getenv("DM32_DMR_SYNC_METADATA"), "1") != 0) {
++        return s->link_slot ^ 1;
++    }
+     uint32_t hi = s->reg[0x12c / 4] & 0xffffff;
+     uint32_t lo = s->reg[0x130 / 4] & 0xffffff;
+     unsigned family = 0;
