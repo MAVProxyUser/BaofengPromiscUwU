@@ -420,12 +420,13 @@ async function startConnect(){
 }
 async function fetchOrPickFirmware(){
   try{
-    const r=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases/latest');
+    const r=await fetch('https://api.github.com/repos/MAVProxyUser/BaofengPromiscUwU/releases?per_page=1');
     if(r.ok){
-      const d=await r.json();
-      const a=d.assets&&d.assets.find(a=>a.name.includes('dm32')&&a.name.endsWith('.bin'));
+      const arr=await r.json();
+      const d=Array.isArray(arr)?arr[0]:arr;
+      const a=d&&d.assets&&d.assets.find(a=>a.name.includes('dm32')&&a.name.endsWith('.bin'));
       if(a){
-        log('← release '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB)');
+        log('← '+d.tag_name+': '+a.name+' ('+Math.round(a.size/1024)+' KB)');
         const resp=await fetch(a.browser_download_url);
         const buf=await resp.arrayBuffer();
         return new Uint8Array(buf);
