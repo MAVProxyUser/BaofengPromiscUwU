@@ -23,3 +23,9 @@ __pycache__/
 
 # Small physical receive-ring proof.
 !proofs/*.bin
+
+# Debug-receiver builds committed for cross-version QEMU testing.
+!build/
+!build/release/
+!build/release/debug-receivers/
+!build/release/debug-receivers/**
