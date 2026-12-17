@@ -1,0 +1,817 @@
+{
+  "stock_sha256": "0a5ac843a930a619ac0207af37cd2e396e4514dac44fc9ce825dc0c500dd53a5",
+  "stock_version": "DM32.00.01.034",
+  "emulator_sha256": "22a5ac94722121905356d5ccb136b5a1e42cf247a67376012ca80d8d66bc33d2",
+  "compatibility_changes": [
+    {
+      "offset": "0xc99f0",
+      "before": "c36c",
+      "after": "0033",
+      "reason": "HR ALPU third retry: modeled successful chip status"
+    }
+  ],
+  "profile": {
+    "schema": "dm32-firmware-addresses/1",
+    "file": "DM32.00.01.034-0a5ac843a930.bin",
+    "sha256": "0a5ac843a930a619ac0207af37cd2e396e4514dac44fc9ce825dc0c500dd53a5",
+    "format": "vendor-update",
+    "version": "DM32.00.01.034",
+    "startup": {
+      "sram_start": 402655232,
+      "sram_end": 402672540,
+      "sram_flash": 50795472,
+      "iram_start": 65536,
+      "iram_end": 214160,
+      "iram_flash": 51113684,
+      "bss_start": 214160,
+      "bss_end": 325968
+    },
+    "geometry": {
+      "reassembly_core_verified": true,
+      "reassembly_buffer_offset": 90,
+      "reassembly_counter_offset": 900,
+      "reassembly_block_bytes": 10,
+      "redirect_counter_block": 81,
+      "redirected_block": 82,
+      "max_complete_stage_bytes": 742,
+      "aprs_store_layout_verified": true,
+      "aprs_popup_layout_verified": true,
+      "aprs_store_record_bytes": 80,
+      "aprs_store_saved_pc_offset": 116,
+      "aprs_popup_latitude_saved_pc_offset": 52
+    },
+    "symbols": {
+      "dmr.header": {
+        "status": "matched",
+        "address": 50481816,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50481620,
+        "supporting_contexts": 4,
+        "matched_instructions": 24,
+        "anchor": 50481816
+      },
+      "dmr.block": {
+        "status": "matched",
+        "address": 50483356,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50483160,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50483356
+      },
+      "dmr.unchecked_copy": {
+        "status": "matched",
+        "address": 50483496,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50483300,
+        "supporting_contexts": 3,
+        "matched_instructions": 24,
+        "anchor": 50483496
+      },
+      "aprs.store": {
+        "status": "matched",
+        "address": 50733392,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50733020,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50733392
+      },
+      "aprs.store_copy": {
+        "status": "matched",
+        "address": 50733616,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50733244,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50733616
+      },
+      "aprs.popup": {
+        "status": "matched",
+        "address": 50735844,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50735472,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50735844
+      },
+      "aprs.popup_copy": {
+        "status": "matched",
+        "address": 50735902,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50735530,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50735902
+      },
+      "aprs.nth_comma": {
+        "status": "matched",
+        "address": 50402180,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50402228,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50402180
+      },
+      "aprs.decode_position": {
+        "status": "matched",
+        "address": 50711460,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50711132,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50711460
+      },
+      "aprs.menu_notify": {
+        "status": "matched",
+        "address": 50626028,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50625692,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50626028
+      },
+      "aprs.menu_continue": {
+        "status": "matched",
+        "address": 50626130,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50625794,
+        "supporting_contexts": 3,
+        "matched_instructions": 24,
+        "anchor": 50626130
+      },
+      "aprs.count_reader": {
+        "status": "matched",
+        "address": 50731648,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50731276,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50731648
+      },
+      "aprs.record_reader": {
+        "status": "matched",
+        "address": 50731732,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50731360,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50731732
+      },
+      "aprs.delete_all": {
+        "status": "matched",
+        "address": 50733748,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50733376,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50733748
+      },
+      "os.memcpy": {
+        "status": "derived",
+        "address": 194928,
+        "method": "call target in the validated unchecked reassembly copy",
+        "body_present": true
+      },
+      "os.irq_save": {
+        "status": "matched",
+        "address": 65932,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 65932,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 65932
+      },
+      "os.irq_restore": {
+        "status": "matched",
+        "address": 65948,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 65948,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 65948
+      },
+      "os.sched_lock": {
+        "status": "matched",
+        "address": 66108,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 66108,
+        "supporting_contexts": 5,
+        "matched_instructions": 24,
+        "anchor": 66108
+      },
+      "os.sched_unlock": {
+        "status": "matched",
+        "address": 66144,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 66144,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 66144
+      },
+      "os.idle_caller": {
+        "status": "matched",
+        "address": 67276,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 67276,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 67276
+      },
+      "cps.transmit": {
+        "status": "derived",
+        "address": 50508712,
+        "method": "UART send routine referenced by the unique initialized CPS table"
+      },
+      "ui.draw_string": {
+        "status": "matched",
+        "address": 50431480,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50431352,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50431480
+      },
+      "ui.post_event": {
+        "status": "matched",
+        "address": 50679168,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50678860,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50679168
+      },
+      "ptt.flag_post": {
+        "status": "matched",
+        "address": 50381972,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50381972,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50381972
+      },
+      "flash.erase_callsite": {
+        "status": "matched",
+        "address": 50448006,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50447942,
+        "supporting_contexts": 5,
+        "matched_instructions": 24,
+        "anchor": 50448006
+      },
+      "flash.program_callsite": {
+        "status": "matched",
+        "address": 50448040,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50447976,
+        "supporting_contexts": 2,
+        "matched_instructions": 12,
+        "anchor": 50448040
+      },
+      "flash.erase": {
+        "status": "derived",
+        "address": 197664,
+        "method": "call target in uniquely matched stock flash-operation caller",
+        "body_present": true
+      },
+      "flash.program": {
+        "status": "derived",
+        "address": 197872,
+        "method": "call target in uniquely matched stock flash-operation caller",
+        "body_present": true
+      },
+      "dmr.tx_alloc": {
+        "status": "matched",
+        "address": 50499700,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50499504,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50499700
+      },
+      "dmr.tx_enqueue": {
+        "status": "matched",
+        "address": 50499800,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50499604,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50499800
+      },
+      "dmr.select_channel": {
+        "status": "matched",
+        "address": 50690080,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50689772,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50690080
+      },
+      "dmr.data_call_setup": {
+        "status": "matched",
+        "address": 50453420,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50453356,
+        "supporting_contexts": 2,
+        "matched_instructions": 24,
+        "anchor": 50453420
+      },
+      "dmr.start_data_call": {
+        "status": "matched",
+        "address": 50476668,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50476472,
+        "supporting_contexts": 3,
+        "matched_instructions": 24,
+        "anchor": 50476668
+      },
+      "dmr.post_tx_event": {
+        "status": "matched",
+        "address": 50385060,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 50385060,
+        "supporting_contexts": 3,
+        "matched_instructions": 24,
+        "anchor": 50385060
+      },
+      "dmr.base": {
+        "status": "matched",
+        "address": 267324,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 245716,
+        "supporting_contexts": 418,
+        "matched_instructions": 24,
+        "anchor": 50490976
+      },
+      "dmr.config_base": {
+        "status": "matched",
+        "address": 233124,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 211520,
+        "supporting_contexts": 1097,
+        "matched_instructions": 24,
+        "anchor": 50505344
+      },
+      "dmr.rx_state": {
+        "status": "matched",
+        "address": 268248,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 246640,
+        "supporting_contexts": 577,
+        "matched_instructions": 24,
+        "anchor": 50500708
+      },
+      "dmr.rx_accumulator": {
+        "status": "matched",
+        "address": 265372,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 243764,
+        "supporting_contexts": 23,
+        "matched_instructions": 24,
+        "anchor": 50463198
+      },
+      "dmr.tx_queue_state": {
+        "status": "matched",
+        "address": 268468,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 246860,
+        "supporting_contexts": 262,
+        "matched_instructions": 24,
+        "anchor": 50502262
+      },
+      "radio.frequency_pair": {
+        "status": "matched",
+        "address": 275384,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 253776,
+        "supporting_contexts": 1474,
+        "matched_instructions": 24,
+        "anchor": 50753832
+      },
+      "os.idle_hook": {
+        "status": "matched",
+        "address": 292964,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 271356,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 69072
+      },
+      "os.tick": {
+        "status": "matched",
+        "address": 292976,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 271368,
+        "supporting_contexts": 50,
+        "matched_instructions": 24,
+        "anchor": 82188
+      },
+      "os.current_tcb": {
+        "status": "matched",
+        "address": 292512,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 270904,
+        "supporting_contexts": 296,
+        "matched_instructions": 24,
+        "anchor": 50763588
+      },
+      "os.tick_hook": {
+        "status": "matched",
+        "address": 292948,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 271340,
+        "supporting_contexts": 3,
+        "matched_instructions": 24,
+        "anchor": 69084
+      },
+      "os.stat_hook": {
+        "status": "matched",
+        "address": 292968,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 271360,
+        "supporting_contexts": 10,
+        "matched_instructions": 24,
+        "anchor": 69068
+      },
+      "os.switch_hook": {
+        "status": "matched",
+        "address": 293820,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 272212,
+        "supporting_contexts": 10,
+        "matched_instructions": 24,
+        "anchor": 69080
+      },
+      "ui.deferred_callback": {
+        "status": "matched",
+        "address": 275924,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 254316,
+        "supporting_contexts": 30,
+        "matched_instructions": 24,
+        "anchor": 50539522
+      },
+      "ptt.flag_group": {
+        "status": "matched",
+        "address": 259800,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 238192,
+        "supporting_contexts": 41,
+        "matched_instructions": 24,
+        "anchor": 50450566
+      },
+      "ptt.timeout_counter": {
+        "status": "matched",
+        "address": 278172,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 256564,
+        "supporting_contexts": 100,
+        "matched_instructions": 24,
+        "anchor": 50716050
+      },
+      "aprs.position_buffer": {
+        "status": "matched",
+        "address": 277244,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 255636,
+        "supporting_contexts": 14,
+        "matched_instructions": 24,
+        "anchor": 50737072
+      },
+      "aprs.record_length": {
+        "status": "matched",
+        "address": 279008,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 257400,
+        "supporting_contexts": 176,
+        "matched_instructions": 24,
+        "anchor": 50717546
+      },
+      "aprs.display_input": {
+        "status": "matched",
+        "address": 281764,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 260156,
+        "supporting_contexts": 28,
+        "matched_instructions": 24,
+        "anchor": 50717554
+      },
+      "flash.context": {
+        "status": "matched",
+        "address": 402655836,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 402655836,
+        "supporting_contexts": 44,
+        "matched_instructions": 24,
+        "anchor": 198062
+      },
+      "aprs.logical_map": {
+        "status": "matched",
+        "address": 217772,
+        "method": "normalized instruction context",
+        "reference": "DM32.01.01.032",
+        "reference_address": 196168,
+        "supporting_contexts": 24,
+        "matched_instructions": 24,
+        "anchor": 50394830
+      },
+      "ui.fill_rect": {
+        "status": "matched",
+        "address": 50428080,
+        "method": "normalized instruction context",
+        "reference": "DM32.00.01.048",
+        "reference_address": 50429008,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50428080
+      },
+      "ui.set_window": {
+        "status": "matched",
+        "address": 50428056,
+        "method": "normalized instruction context",
+        "reference": "DM32.00.01.048",
+        "reference_address": 50428984,
+        "supporting_contexts": 6,
+        "matched_instructions": 24,
+        "anchor": 50428056
+      },
+      "dmr.buffer": {
+        "status": "derived",
+        "address": 267414,
+        "method": "dmr.base + 0x5a"
+      },
+      "dmr.counter": {
+        "status": "derived",
+        "address": 268224,
+        "method": "dmr.base + 0x384"
+      },
+      "dmr.stage": {
+        "status": "derived",
+        "address": 267432,
+        "method": "dmr.base + 0x6c"
+      },
+      "dmr.own_id": {
+        "status": "derived",
+        "address": 233160,
+        "method": "dmr.config_base + 0x24"
+      },
+      "dmr.configured_cc": {
+        "status": "derived",
+        "address": 233129,
+        "method": "dmr.config_base + 0x5"
+      },
+      "dmr.received_cc": {
+        "status": "derived",
+        "address": 268254,
+        "method": "dmr.rx_state + 0x6"
+      },
+      "dmr.tx_queue_head": {
+        "status": "derived",
+        "address": 268632,
+        "method": "dmr.tx_queue_state + 0xa4"
+      },
+      "dmr.tx_queue_tail": {
+        "status": "derived",
+        "address": 268636,
+        "method": "dmr.tx_queue_state + 0xa8"
+      },
+      "aprs.store_input": {
+        "status": "derived",
+        "address": 279010,
+        "method": "aprs.record_length + 0x2"
+      },
+      "flash.context_pointer": {
+        "status": "derived",
+        "address": 197804,
+        "method": "literal slot used by the stock sector erase driver"
+      },
+      "cps.tx_slot": {
+        "status": "derived",
+        "address": 402655880,
+        "method": "initialized CPS callback table"
+      },
+      "persistence.idle_caller_flash": {
+        "status": "derived",
+        "address": 51115424,
+        "method": "startup IRAM copy mapping"
+      },
+      "persistence.hook_patch_site": {
+        "status": "derived",
+        "address": 51115426,
+        "method": "idle caller literal-load instruction"
+      },
+      "persistence.hook_sector": {
+        "status": "derived",
+        "address": 51113984,
+        "method": "4 KiB boot-hook sector",
+        "stock_sha256": "ed81ce4319bba9704d120e1dcfd6045790380d8837412728f601c55f3b37fd10",
+        "patch_offset": 1442,
+        "original_bytes": "75126093"
+      },
+      "flash.menu_text": {
+        "status": "derived",
+        "address": 51098732,
+        "method": "unique stock string-resource context"
+      },
+      "flash.menu_sector": {
+        "status": "derived",
+        "address": 51097600,
+        "method": "4 KiB resource sector",
+        "stock_sha256": "c56c122a1acfe5c918f78787580246f8b0df780758ebd3887b2898a922b0779b",
+        "stock_fnv1a": "0x5f59fb5c",
+        "pwnt_fnv1a": "0xe03d9d10",
+        "offset": 1132,
+        "expected_bytes": "4d656e75"
+      }
+    },
+    "payload_dependencies": {
+      "reassembly": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "dmr.header",
+          "dmr.block",
+          "dmr.unchecked_copy",
+          "dmr.base",
+          "dmr.counter"
+        ]
+      },
+      "led": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "dmr.stage",
+          "os.idle_hook",
+          "os.tick",
+          "os.memcpy"
+        ]
+      },
+      "cps": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "cps.transmit",
+          "cps.tx_slot"
+        ]
+      },
+      "screen": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "ui.deferred_callback",
+          "ui.post_event",
+          "ui.draw_string"
+        ]
+      },
+      "qr-screen": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "ui.fill_rect",
+          "ui.deferred_callback",
+          "ui.post_event",
+          "ui.draw_string"
+        ]
+      },
+      "ptt": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "ptt.flag_group",
+          "ptt.flag_post"
+        ]
+      },
+      "hotmic": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "ptt.timeout_counter"
+        ]
+      },
+      "flash-label": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "flash.menu_text",
+          "flash.menu_sector",
+          "flash.erase",
+          "flash.program",
+          "flash.context",
+          "flash.context_pointer",
+          "os.irq_save",
+          "os.irq_restore",
+          "os.sched_lock",
+          "os.sched_unlock"
+        ]
+      },
+      "radio-to-radio": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "dmr.tx_alloc",
+          "dmr.tx_enqueue",
+          "dmr.select_channel",
+          "dmr.data_call_setup",
+          "dmr.start_data_call",
+          "dmr.post_tx_event",
+          "dmr.tx_queue_head",
+          "dmr.tx_queue_tail",
+          "radio.frequency_pair"
+        ]
+      },
+      "persistent-installer": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "persistence.hook_patch_site",
+          "persistence.hook_sector",
+          "dmr.select_channel",
+          "dmr.tx_alloc",
+          "dmr.tx_enqueue",
+          "dmr.tx_queue_head",
+          "dmr.tx_queue_tail",
+          "flash.erase",
+          "flash.program"
+        ]
+      },
+      "aprs": {
+        "resolved": true,
+        "missing": [],
+        "required_symbols": [
+          "aprs.decode_position",
+          "aprs.store",
+          "aprs.store_copy",
+          "aprs.popup",
+          "aprs.popup_copy",
+          "aprs.nth_comma",
+          "aprs.menu_notify",
+          "aprs.menu_continue",
+          "aprs.position_buffer",
+          "aprs.record_length"
+        ]
+      }
+    },
+    "placement": {
+      "bss_end": 325968,
+      "iram_limit": 360448,
+      "sram_initialized_end": 402672540,
+      "sram_limit": 402685952,
+      "reference_flash_agent_window": {
+        "start": 51265536,
+        "end": 51281920,
+        "complete_image_bytes_present": false,
+        "all_bytes_erased": false
+      },
+      "warning": "Uninitialized ranges and erased bytes are candidates, not proof of runtime availability. Existing .032 and .049 payload allocations are version-specific."
+    }
+  }
+}
