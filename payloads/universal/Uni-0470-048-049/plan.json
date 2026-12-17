@@ -1,0 +1,76 @@
+{
+  "schema": "dm32-packet-lab/1",
+  "target": 272068,
+  "counter_value": 25604,
+  "mode": "complete_exact",
+  "dst": 123,
+  "src": 1234567,
+  "cc": 1,
+  "retries": 0,
+  "declared_blocks": 83,
+  "sent_blocks_per_copy": 83,
+  "copies": 1,
+  "payload_hex": "c8c20300",
+  "content_sha256": "68cd15338b2817396286128b02ae07793aaaa4bb0a7cfa3f4de1c6b78e1f4d67",
+  "actual_redirected_hex": "c8c20300000000000000",
+  "redirected_length": 10,
+  "collateral_tail_hex": "000000000000",
+  "counter_block_hex": "04640000000000000000",
+  "prefix_write_start": 246454,
+  "prefix_write_end": 247264,
+  "counter_and_adjacent_write_start": 247264,
+  "counter_and_adjacent_write_end": 247274,
+  "staged_address": 246472,
+  "staged_hex": "d01422ea040042ecc42623ea000063ec000060b220ea050000ec006021ea030021ec24c322ea000042ec5c0023ea020063ec38b3cd7b22ea050042ec006123ea000063ec000060b222ea010042ec840023ea050063ec006060b29014251400b821b842b863b88edd042022ea050042ec00616092002360b2274b21e4012020ea101480d900200cc42c282cc42c28403904080cc44c2803042cc44c2880dd002000982198429863988ed90420051420ea010000ec4a060078",
+  "frame_bytes_sha256": "c17d6660254c903295c11a3bac0543f1d4a42f93d6c0f09eabc9378b3f05738c",
+  "evidence": "offline packet geometry; not a receiver execution result",
+  "crc_fixup_offset": 760,
+  "crc_fixup_hex": "f3e09c15",
+  "payload_crc32": 0,
+  "universal_payload": {
+    "technique": "hw-tick-slot",
+    "tick_hw_slot": 65668,
+    "original_dispatcher": 67146,
+    "stage": 246472,
+    "resident": 352256,
+    "counter": 352512,
+    "idle_hook": 272068,
+    "resident_length": 92,
+    "installer_length": 92
+  },
+  "multi_version": true,
+  "firmware_group": {
+    "description": "DM32.00.01.048, DM32.01.01.047, DM32.01.01.049 \u2014 identical dmr.buffer (0x3c2b6); single frame covers all 3",
+    "versions": [
+      {
+        "firmware": "DM32.00.01.048",
+        "firmware_sha256": "c7c46f9f131f062eec29ec8dec12169cae80f2bfb87a1b6f1dfa28debda11c84"
+      },
+      {
+        "firmware": "DM32.01.01.047",
+        "firmware_sha256": "7c045763c5b98c85836e932d9b4612f2c97fe67f5a4893ff564ecff27cfe1005"
+      },
+      {
+        "firmware": "DM32.01.01.049",
+        "firmware_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a"
+      }
+    ],
+    "shared_buf_base": "0x3c2b6",
+    "shared_counter_value": 25604,
+    "shared_counter_hex": "0x6404",
+    "shared_target_addr": "0x426c4",
+    "shared_target_name": "idle_hook",
+    "shared_payload_hex": "c8c20300",
+    "proof": "QEMU 3/3 PASS \u2014 test_invariant_target.py Test C (single V=0x6404 overwrites idle_hook=0x426c4 identically on all 3 builds); frame sha256 identical across all 3 per-version dirs",
+    "frame_sha256": "68cd15338b2817396286128b02ae07793aaaa4bb0a7cfa3f4de1c6b78e1f4d67"
+  },
+  "secondary_target_note": {
+    "description": "Invariant-TCB alternative (all 16 builds): overwrite *0x4ffb8 (idle-task TCB entry, invariant across all 16 builds) with V=0x13cf8 for this buf_base; fires on next idle-task init (reboot) instead of immediately via idle_hook. Original value 0x11a0c is invariant and known at shellcode-compile time (no per-version probe needed). No integer wrap (positive V).",
+    "target_addr": "0x4ffb8",
+    "original_value": "0x11a0c",
+    "v_for_buf_0x3c2b6": "0x13cf8",
+    "write_value": "0x56000",
+    "fires_when": "next idle-task init (reboot)",
+    "qemu_proof": "test_invariant_target.py Test A (16/16) + Test B (16/16)"
+  }
+}
