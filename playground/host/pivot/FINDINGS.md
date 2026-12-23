@@ -13,7 +13,7 @@
 |---|---------|---------|:---:|---|---|
 | 1 | **ARS OOB read** in `dmrDataDecodeARS`: reads `payload[0..1]` before length check; triggers when SAP=1 with 0–1 user bytes | Confirmed data, SAP=1, padOctets=10, 1 block → `len=0` | ✓ YES | `test_dmr_ars_oob_rx.py` — `dmr.block` breakpoint fired at 0x03024fd8 | `12e227d` |
 | 2 | **IP IHL under-read** in `dmrDataGetUDP`: uses IHL×4 as offset without checking `IHL ≥ 5`; IHL=1 → reads UDP ports at bytes 4–5 instead of 20–21 | SAP=4, IP header with IHL=1 (4-byte header) | ✓ YES | `test_dmr_ip_ihl_rx.py` — `dmr.block` breakpoint fired at 0x03024fd8 | `12e227d` |
-| 3 | **Mixed block rate overflow**: mid-session Rate 3/4 block (18 bytes) written into a Rate 1/2 layout (10 bytes/slot) → overflows `dmrDataPacket_t.data[612]` by 8 bytes | Rate 3/4 block during active confirmed Rate 1/2 session | ✓ YES (complex, requires mid-session rate change) | Not tested (requires multi-block session with injected rate change) | `cb61ae5` |
+| 3 | **Mixed block rate overflow**: mid-session Rate 3/4 block (18 bytes) written into a Rate 1/2 layout (10 bytes/slot) → overflows `dmrDataPacket_t.data[612]` by 8 bytes | Rate 3/4 block during active confirmed Rate 1/2 session | ✓ YES (complex, requires mid-session rate change) | `poc_mixed_rate_qemu.py` on .049 — bp fires for r3/4 block; marker NOT at BUF+612; .049 TSDK uses rate-consistent memcpy (fix effective in TSDK) | `cb61ae5` |
 | 4 | **DPF=14 all-call TSDK confusion** (`R_HEAD`): `dst=0xFFFFFF, DPF=14` sends to all radios; old receiver buf[8] type confusion | `dst=0xFFFFFF`, `DPF=14` sender frame (new surface added by PR #1571) | ✓ YES | Not tested (new code surface; no pre-patch needed) | New surface (`9e7ffb1`) |
 | 5 | **padOctets uint16 underflow**: `nblocks×10 − padOctets` done as uint16; padOctets=31 → 65515; IP handler called with inflated length | SAP=4, nblocks=1, padOctets=31 | ✓ YES (delivery) | `test_dmr_padoctets_crash_rx.py` — block delivered; **pre-existing guard** (`length > 612`) rejects packet before SAP dispatch; no crash | Pre-existing guard prevents crash; underflow bug present |
 | 6 | **All-call unconditional accept**: PR #1571 adds `dst=0xFFFFFF` accept path; any data frame with group-all address admitted | Any confirmed data, `dst=0xFFFFFF` | ✓ YES | — (piggybacks on other tests via same address path) | Intentional design per PR #1571 |
@@ -21,13 +21,21 @@
 | 8 | **cnf.total deferred validation window**: `blocksToFollow=65–127` accepted without immediate bounds check; allocates oversized session before validation | `blocksToFollow > 64` in confirmed data header | Low (session dropped before dispatch) | Not tested | Pre-existing |
 | 9 | **rxBlocksReceived underflow**: Rate mismatch recovery decrements block counter below zero; triggers premature session completion | Rate mismatch mid-session (send Rate 3/4 block during Rate 1/2 session) | ✓ YES (DoS) | Not tested | Pre-existing |
 
-### QEMU RX-shim test scripts
+### QEMU RX-shim test scripts — DM32.01.01.032 (pre-patch baseline)
 
 | Script | Finding | Result |
 |--------|---------|--------|
 | `playground/host/pivot/test_dmr_ars_oob_rx.py` | #1 ARS OOB | **PASS** — `T05thread:01` at PC=0x03024fd8 (dmr.block) |
 | `playground/host/pivot/test_dmr_ip_ihl_rx.py` | #2 IP IHL | **PASS** — `T05thread:01` at PC=0x03024fd8 (dmr.block) |
 | `playground/host/pivot/test_dmr_padoctets_crash_rx.py` | #5 padOctets | **PASS delivery / no crash** — block delivered; pre-existing guard drops packet |
+
+### QEMU RX-shim test scripts — DM32.01.01.049 (latest, unpatched TSDK)
+
+| Script | Finding | Result |
+|--------|---------|--------|
+| `playground/host/pivot/poc_ars_oob_qemu.py` | #1 ARS OOB | **PASS** — `T05thread:01` at PC=0x0302542c; ARS OOB path reachable on latest firmware |
+| `playground/host/pivot/poc_padoctets_qemu.py` | #5 padOctets | **PARTIAL** — bp fired at PC=0x0302542c; uint16 underflow computed (65511) but pre-existing length>612 guard clears session before dispatch; no crash |
+| `playground/host/pivot/poc_mixed_rate_qemu.py` | #3 Mixed rate | **PARTIAL** — 35 r1/2 stops + r3/4 bp fired at PC=0x0302542c; marker NOT at BUF+612; .049 TSDK applies rate-consistent memcpy (session block size, not r3/4 size) — overflow not triggered |
 
 All frames were delivered via UDP to `DM32_DMR_LINK_BIND` (the QEMU RF link), not via GDB register injection.
 
@@ -71,7 +79,22 @@ The APRS subsystem has two OTA-reachable inbound paths:
 
 ## Summary
 
-**OTA reachable via RX shim (confirmed in QEMU)**: Findings 1, 2 (fully exploitable, pre-patch); Finding 5 (delivery confirmed, pre-existing guard prevents exploit in current form).  
-**OTA reachable (triage, not QEMU-tested)**: Findings 3, 4, 6, 7, 9.  
-**Low risk**: Finding 8.  
-**APRS**: Clean audit — no exploitable memory safety bugs.
+### .032 (pre-patch, DM32.01.01.032)
+| Finding | QEMU RX-shim result |
+|---------|---------------------|
+| #1 ARS OOB | **PASS** — bp at dmr.block fired; OOB path reachable |
+| #2 IP IHL | **PASS** — bp at dmr.block fired; under-read path reachable |
+| #5 padOctets | **PASS delivery** — bp fired; pre-existing guard prevents crash |
+
+### .049 (latest, DM32.01.01.049 — TSDK is Baofeng closed-source, NOT patched by RadioFoundry)
+| Finding | QEMU RX-shim result |
+|---------|---------------------|
+| #1 ARS OOB | **PASS** — bp at dmr.block 0x302542c fired; OOB still reachable OTA in latest fw |
+| #3 Mixed rate | **PARTIAL** — r3/4 block reaches TSDK (bp fires) but no overflow write; .049 TSDK uses session block size |
+| #5 padOctets | **PARTIAL** — bp fired; underflow computed (65511) but guard clears session; no crash |
+
+### Not yet QEMU-tested
+Findings 4, 6, 7, 9 were triaged as OTA-reachable but not tested with RX-shim scripts.
+
+### core/aprs
+**Clean** — full source audit of `aprs_ax25.c`, `dmrLrrp.c`, `aprs_dmr.c`, `aprs_fmt.c`, `aprs.c`. All inbound paths use bounded helpers. No security-related memory safety fix commits in git history. No QEMU tests required.
