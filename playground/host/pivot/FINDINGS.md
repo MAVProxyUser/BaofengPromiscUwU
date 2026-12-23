@@ -191,3 +191,53 @@ Findings 4, 6, 7, 9 were triaged as OTA-reachable but not tested with RX-shim sc
 
 ### core/aprs
 **Clean** — full source audit of `aprs_ax25.c`, `dmrLrrp.c`, `aprs_dmr.c`, `aprs_fmt.c`, `aprs.c`. All inbound paths use bounded helpers. No security-related memory safety fix commits in git history. No QEMU tests required.
+
+---
+
+## GitHub-wide CONFIG_DMR_ARS / dmrDataDecodeARS straggler audit
+
+**Searches run**: `CONFIG_DMR_ARS` (144 hits total) and `dmrDataDecodeARS` (51 hits total) across all public GitHub repos, 2026-12-23.
+
+### Vulnerable code window: 2026-07-30 (3010f7d7 intro) – 2026-09-27 (12e227d8 fix)
+
+**Verdict: zero public repos contain the vulnerable pre-fix code, fork or non-fork.**
+
+#### Non-fork repos with dmrDataDecodeARS (independent projects, all checked)
+
+| Repo | Created | dmrDataDecodeARS state | amateur.mk ARS |
+|------|---------|:---:|:---:|
+| `w2wfp/radioworks` | 2026-11-29 | FIXED | `?= n` |
+| `SarahRoseLives/DM32Mayhem` | 2026-11-10 | FIXED | `?= n` |
+| `SarahRoseLives/P32` | 2026-11-05 | FIXED | `?= n` |
+| `wc8mi/crucible` | 2026-11-26 | FIXED | `?= n` |
+| `gjdothard/DM32Plus` | 2026-11-15 | FIXED | `?= n` |
+| `sideout909/radiofoundry-doom` | 2026-12-12 | FIXED | `?= n` |
+| `viperking227/RadioFoundryDownUnder` | 2026-12-21 | FIXED | `?= n` |
+| `sparky948/dm32uv` | 2026-12-19 | FIXED | `?= n` |
+| `MAVProxyUser/RadioFoundryFreeRTOS-RCE-Playground` | 2026-12-11 | FIXED | n/a |
+
+All independent repos were created no earlier than 2026-11-05 — 39+ days after the fix. No repo could have grabbed code from the vulnerable window.
+
+#### No re-enables of ARS in custom variants
+
+All non-RadioFoundry variant files (`amateur.mk`, custom variant `.mk` files) set `CONFIG_DMR_ARS ?= n`. `wc8mi/crucible`'s board-specific `boards/d578uv/config.mk` and `config/crucible-variants/hotspot.mk` also set `CONFIG_DMR_ARS ?= n`.
+
+#### config.h fallback default (independent confirmation)
+
+`MAVProxyUser/BAOFENC_MEMORY_CORRUPTION_RESEARCH` (independent security research, 2026-11-26) independently audited the PromiscRadioFoundary overlay and noted the same `config.h` pattern that also exists in our overlay and in `tylerwatt12/Open25-DM32`:
+
+```c
+#ifndef CONFIG_DMR_ARS
+#define CONFIG_DMR_ARS 1  // fallback if Makefile -D flags absent
+#endif
+```
+
+Shipped images are unaffected: `FEATURE_DEFS` in `features.mk:554` always passes `-DCONFIG_DMR_ARS=0` or `=1` on the compiler command line, overriding the `#ifndef` default. Any translation unit compiled without the Makefile's `-D` flags (e.g. a standalone host test including `config.h` directly) would default ARS ON. Low priority; does not affect shipped binaries.
+
+#### Independent confirmation of audit timeline
+
+`MAVProxyUser/BAOFENC_MEMORY_CORRUPTION_RESEARCH` `parser_audit/FINDINGS.md` independently confirms:
+- Fix boundary: `12e227d8` @ 2026-09-27 19:54 (ARS) / `2d61dcd6` @ 2026-09-27 17:22 (LRRP)
+- Both parent commits are mutation-fuzz test additions — bugs were fuzzer-found then fixed same day
+- Vulnerable window: `3010f7d7` (2026-07-30) → fixes (2026-09-27)
+- **No RadioFoundry releases or tags exist during the vulnerable window**
