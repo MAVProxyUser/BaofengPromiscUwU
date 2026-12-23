@@ -11,7 +11,7 @@
 
 | # | Finding | Trigger | OTA Reachable | QEMU RX-shim Proof | Fixed In |
 |---|---------|---------|:---:|---|---|
-| 1 | **ARS OOB read** in `dmrDataDecodeARS`: reads `payload[0..1]` before length check; triggers when SAP=1 with 0–1 user bytes | Confirmed data, SAP=1, padOctets=10, 1 block → `len=0` | **NO (DM32UV classic)** | `poc_ars_oob_rfoundry_classic.py` — `CONFIG_DMR_ARS ?= n` in upstream `config/variants/classic.mk`; `dmrDataDecodeARS` eliminated by `--gc-sections`; dispatch gate never true. TSDK delivery proven: `poc_ars_oob_qemu.py` dmr.block fires at 0x03024fd8/.049 0x0302542c. **Reachable in variants with `CONFIG_DMR_ARS=y`.** | `12e227d` |
+| 1 | **ARS OOB read** in `dmrDataDecodeARS`: reads `payload[0..1]` before length check; triggers when SAP=1 with 0–1 user bytes | Confirmed data, SAP=1, padOctets=10, 1 block → `len=0` | **NO (classic/amateur)** / **FIXED on main (full/commercial)** | `poc_ars_oob_rfoundry_classic.py` — classic/amateur: `CONFIG_DMR_ARS=n`, function linker-eliminated. Full/commercial: function present, **fix applied `12e227d8`** (length guard before OOB read). TSDK delivery proven: `poc_ars_oob_qemu.py`. See variant audit below. | `12e227d8` |
 | 2 | **IP IHL under-read** in `dmrDataGetUDP`: uses IHL×4 as offset without checking `IHL ≥ 5`; IHL=1 → reads UDP ports at bytes 4–5 instead of 20–21 | SAP=4, IP header with IHL=1 (4-byte header) | ✓ YES | `test_dmr_ip_ihl_rx.py` — `dmr.block` breakpoint fired at 0x03024fd8 | `12e227d` |
 | 3 | **Mixed block rate overflow**: mid-session Rate 3/4 block (18 bytes) written into a Rate 1/2 layout (10 bytes/slot) → overflows `dmrDataPacket_t.data[612]` by 8 bytes | Rate 3/4 block during active confirmed Rate 1/2 session | ✓ YES (complex, requires mid-session rate change) | `poc_mixed_rate_qemu.py` on .049 — bp fires for r3/4 block; marker NOT at BUF+612; .049 TSDK uses rate-consistent memcpy (fix effective in TSDK) | `cb61ae5` |
 | 4 | **DPF=14 all-call TSDK confusion** (`R_HEAD`): `dst=0xFFFFFF, DPF=14` sends to all radios; old receiver buf[8] type confusion | `dst=0xFFFFFF`, `DPF=14` sender frame (new surface added by PR #1571) | ✓ YES | Not tested (new code surface; no pre-patch needed) | New surface (`9e7ffb1`) |
@@ -20,6 +20,29 @@
 | 7 | **R_HEAD buf[8] type confusion on old receiver**: `DPF=14` sender → old receiver treats first byte of session as a data block → corrupts reassembly state | Pre-patch receiver + DPF=14 sender frame | ✓ YES (old fw target) | Not tested (requires cross-version sender/receiver pair) | PR #1571 (old receivers are incompatible by design) |
 | 8 | **cnf.total deferred validation window**: `blocksToFollow=65–127` accepted without immediate bounds check; allocates oversized session before validation | `blocksToFollow > 64` in confirmed data header | Low (session dropped before dispatch) | Not tested | Pre-existing |
 | 9 | **rxBlocksReceived underflow**: Rate mismatch recovery decrements block counter below zero; triggers premature session completion | Rate mismatch mid-session (send Rate 3/4 block during Rate 1/2 session) | ✓ YES (DoS) | Not tested | Pre-existing |
+
+### F1 — CONFIG_DMR_ARS variant audit
+
+Was `CONFIG_DMR_ARS=y` ever a default? **Yes** — the full/no-variant build has had ARS enabled since the function was introduced.
+
+| Variant | CONFIG_DMR_ARS | dmrDataDecodeARS | F1 OTA reachable? |
+|---------|:---:|---|:---:|
+| `full` (default, no VARIANT) | **y** | Present — **fixed** `12e227d8` 2026-09-27 | No (fix on main) |
+| `commercial` | **y** | Present — **fixed** `12e227d8` | No (fix on main) |
+| `amateur` | n | Absent (gc-sections) | No |
+| `classic` (PromiscRadioFoundary overlay) | n | Absent (gc-sections) | No |
+
+**Timeline** (oldest → newest):
+
+| Date | Commit | Event |
+|------|--------|-------|
+| 2026-07-30 | `3010f7d7` | Vulnerable `dmrDataDecodeARS` introduced (no variant system yet; full build only) |
+| 2026-08-05 | `1fcb276c` | DM-32UV board added |
+| 2026-09-27 | `12e227d8` | Fix: `if (length < 3) return -1` hoisted before `payload[0..1]` read |
+| 2026-10-08 | `c6a3a4d3` | Variant system introduced; `amateur.mk` immediately sets `CONFIG_DMR_ARS ?= n` |
+| 2026-10-23 | `2e774405` | Site deploy launched — **fix already on main for 26 days at this point** |
+
+**Conclusion**: The vulnerable code existed for 58 days (Jul 30 – Sep 27, 2026) in the full build only, before the variant system was introduced. The site did not ship DM32UV builds during that window. All current website releases (full, commercial, amateur) carry the fix.
 
 ### QEMU RX-shim test scripts — DM32.01.01.032 (pre-patch baseline)
 
@@ -89,7 +112,7 @@ The APRS subsystem has two OTA-reachable inbound paths:
 ### .049 (latest, DM32.01.01.049 — TSDK is Baofeng closed-source, NOT patched by RadioFoundry)
 | Finding | QEMU RX-shim result |
 |---------|---------------------|
-| #1 ARS OOB | **PASS (TSDK delivery) / NOT REACHABLE (classic app layer)** — TSDK dmr.block fires at 0x302542c; `CONFIG_DMR_ARS=n` eliminates `dmrDataDecodeARS` from classic build; reachable only in variants with ARS enabled |
+| #1 ARS OOB | **PASS (TSDK delivery) / NOT REACHABLE (app layer, all shipped variants)** — TSDK dmr.block fires at 0x302542c; classic/amateur: function absent; full/commercial: function present but fixed (`12e227d8`). Site deploy postdates fix by 26 days. |
 | #3 Mixed rate | **PARTIAL** — r3/4 block reaches TSDK (bp fires) but no overflow write; .049 TSDK uses session block size |
 | #5 padOctets | **PARTIAL** — bp fired; underflow computed (65511) but guard clears session; no crash |
 
