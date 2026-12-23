@@ -11,7 +11,7 @@
 
 | # | Finding | Trigger | OTA Reachable | QEMU RX-shim Proof | Fixed In |
 |---|---------|---------|:---:|---|---|
-| 1 | **ARS OOB read** in `dmrDataDecodeARS`: reads `payload[0..1]` before length check; triggers when SAP=1 with 0–1 user bytes | Confirmed data, SAP=1, padOctets=10, 1 block → `len=0` | ✓ YES | `test_dmr_ars_oob_rx.py` — `dmr.block` breakpoint fired at 0x03024fd8 | `12e227d` |
+| 1 | **ARS OOB read** in `dmrDataDecodeARS`: reads `payload[0..1]` before length check; triggers when SAP=1 with 0–1 user bytes | Confirmed data, SAP=1, padOctets=10, 1 block → `len=0` | **NO (DM32UV classic)** | `poc_ars_oob_rfoundry_classic.py` — `CONFIG_DMR_ARS ?= n` in upstream `config/variants/classic.mk`; `dmrDataDecodeARS` eliminated by `--gc-sections`; dispatch gate never true. TSDK delivery proven: `poc_ars_oob_qemu.py` dmr.block fires at 0x03024fd8/.049 0x0302542c. **Reachable in variants with `CONFIG_DMR_ARS=y`.** | `12e227d` |
 | 2 | **IP IHL under-read** in `dmrDataGetUDP`: uses IHL×4 as offset without checking `IHL ≥ 5`; IHL=1 → reads UDP ports at bytes 4–5 instead of 20–21 | SAP=4, IP header with IHL=1 (4-byte header) | ✓ YES | `test_dmr_ip_ihl_rx.py` — `dmr.block` breakpoint fired at 0x03024fd8 | `12e227d` |
 | 3 | **Mixed block rate overflow**: mid-session Rate 3/4 block (18 bytes) written into a Rate 1/2 layout (10 bytes/slot) → overflows `dmrDataPacket_t.data[612]` by 8 bytes | Rate 3/4 block during active confirmed Rate 1/2 session | ✓ YES (complex, requires mid-session rate change) | `poc_mixed_rate_qemu.py` on .049 — bp fires for r3/4 block; marker NOT at BUF+612; .049 TSDK uses rate-consistent memcpy (fix effective in TSDK) | `cb61ae5` |
 | 4 | **DPF=14 all-call TSDK confusion** (`R_HEAD`): `dst=0xFFFFFF, DPF=14` sends to all radios; old receiver buf[8] type confusion | `dst=0xFFFFFF`, `DPF=14` sender frame (new surface added by PR #1571) | ✓ YES | Not tested (new code surface; no pre-patch needed) | New surface (`9e7ffb1`) |
@@ -33,7 +33,7 @@
 
 | Script | Finding | Result |
 |--------|---------|--------|
-| `playground/host/pivot/poc_ars_oob_qemu.py` | #1 ARS OOB | **PASS** — `T05thread:01` at PC=0x0302542c; ARS OOB path reachable on latest firmware |
+| `playground/host/pivot/poc_ars_oob_qemu.py` | #1 ARS OOB (stock TSDK delivery) | **PASS** — `T05thread:01` at PC=0x0302542c; TSDK block handler reached OTA. Application-layer ARS path **not reachable** on DM32UV classic (`CONFIG_DMR_ARS=n`). See `poc_ars_oob_rfoundry_classic.py`. |
 | `playground/host/pivot/poc_padoctets_qemu.py` | #5 padOctets | **PARTIAL** — bp fired at PC=0x0302542c; uint16 underflow computed (65511) but pre-existing length>612 guard clears session before dispatch; no crash |
 | `playground/host/pivot/poc_mixed_rate_qemu.py` | #3 Mixed rate | **PARTIAL** — 35 r1/2 stops + r3/4 bp fired at PC=0x0302542c; marker NOT at BUF+612; .049 TSDK applies rate-consistent memcpy (session block size, not r3/4 size) — overflow not triggered |
 
@@ -89,7 +89,7 @@ The APRS subsystem has two OTA-reachable inbound paths:
 ### .049 (latest, DM32.01.01.049 — TSDK is Baofeng closed-source, NOT patched by RadioFoundry)
 | Finding | QEMU RX-shim result |
 |---------|---------------------|
-| #1 ARS OOB | **PASS** — bp at dmr.block 0x302542c fired; OOB still reachable OTA in latest fw |
+| #1 ARS OOB | **PASS (TSDK delivery) / NOT REACHABLE (classic app layer)** — TSDK dmr.block fires at 0x302542c; `CONFIG_DMR_ARS=n` eliminates `dmrDataDecodeARS` from classic build; reachable only in variants with ARS enabled |
 | #3 Mixed rate | **PARTIAL** — r3/4 block reaches TSDK (bp fires) but no overflow write; .049 TSDK uses session block size |
 | #5 padOctets | **PARTIAL** — bp fired; underflow computed (65511) but guard clears session; no crash |
 
