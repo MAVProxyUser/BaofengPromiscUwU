@@ -1,0 +1,130 @@
+[
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.00.01.034",
+    "elapsed": 36.399328292
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.00.01.037",
+    "elapsed": 36.365745208
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.00.01.046",
+    "elapsed": 36.498133833000004
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.00.01.048",
+    "elapsed": 36.344583166999996
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.032",
+    "elapsed": 36.242635459
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.037",
+    "elapsed": 36.383437875
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.039",
+    "elapsed": 36.383204625000005
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.040",
+    "elapsed": 36.366175041
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.046",
+    "elapsed": 36.25815091700001
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.047",
+    "elapsed": 36.313860375
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.01.049",
+    "elapsed": 36.4396115
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.02.046",
+    "elapsed": 36.325318583
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.01.L01.048",
+    "elapsed": 36.314544875
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.NRF.01.049",
+    "elapsed": 36.421242207999995
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.NRF.02.049",
+    "elapsed": 36.33461325
+  },
+  {
+    "passed": true,
+    "idle_hook_before": 0,
+    "idle_hook_after": 352256,
+    "detail": "idle_hook: 0x00000000 -> 0x00056000  PASS (frame 180/387)",
+    "ver": "DM32.NRFB.01.050",
+    "elapsed": 36.325529916
+  }
+]
