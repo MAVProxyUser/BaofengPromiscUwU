@@ -64,6 +64,76 @@ All frames were delivered via UDP to `DM32_DMR_LINK_BIND` (the QEMU RF link), no
 
 ---
 
+---
+
+## TSDK — Baofeng DMR stack blob investigation
+
+### Name origin
+
+"TSDK" is a name coined in this PromiscRadioFoundary research project (appears only in our test scripts and this document). Neither upstream RadioFoundry source nor Baofeng firmware binaries use this term. RadioFoundry's own receiver profile system (`dm32-firmware-addresses/1`) names the matched functions by schema keys: `dmr.block`, `dmr.header`, `dmr.unchecked_copy`, `dmr.rx_accumulator`, etc.
+
+### Embedded component version strings
+
+The Baofeng stock application binary at flash ~`0x30A1A20` contains sub-component version strings immediately after the firmware version string. Extracted from `receiver-application.bin` across **all 16** profiled DM32 firmware versions (`DM32.00.01.034` → `DM32.NRFB.01.050`):
+
+| Component | Version string | Likely meaning |
+|-----------|---------------|----------------|
+| Firmware  | `DM32.xx.xx.xxx` | varies per release |
+| Build date | `2022-06-27` | frozen — same in every version |
+| D | `D1.01.01.004` | DMR stack (the "TSDK") |
+| S | `S1.00.01.001` | System/Settings layer |
+| C | `C1.00.01.001` | Codec interface |
+| R | `R1.00.01.001` | RF/Radio driver |
+| LM | `LM.00.00.001` | Layer Management |
+
+**All five component version strings are identical across every DM32 firmware release.** The firmware version number (`DM32.xx.xx.xxx`) changes but the underlying SDK has not been updated since the initial `2022-06-27` build.
+
+### Fingerprinting
+
+Three methods:
+
+1. **Embedded string** — search for `D1.01.01.004` at flash ~`0x30A1A20` ± a few KB. Present in all 16 DM32 family versions tested.
+
+2. **Function address table** — `dmr.block` and `dmr.header` addresses (all in `0x0300C000..0x030E8000` app region, vary per compile):
+
+| Firmware version | dmr.header | dmr.block | dmr.unchecked_copy |
+|-----------------|-----------|-----------|-------------------|
+| DM32.00.01.034 | 0x3024a98 | 0x302509c | 0x3025128 |
+| DM32.01.01.032 | 0x30249d4 | 0x3024fd8 | 0x3025064 |
+| DM32.01.01.049 | 0x3024e28 | 0x302542c | 0x30254b8 |
+| DM32.01.L01.048 | 0x3023e7c | 0x3024480 | 0x302450c |
+| DM32.NRF.01.049 | 0x3024e7c | 0x3025480 | 0x302550c |
+| DM32.NRFB.01.050 | 0x3025060 | 0x3025664 | 0x30256f0 |
+
+3. **RadioFoundry profile schema** — `dm32-firmware-addresses/1` already does signature-based matching. All 16 versions are covered in `build/release/debug-receivers/*/qemu/QEMU_ONLY_receiver.json` under `.profile.symbols`.
+
+One invariant across **all 16 versions**: `dmr.post_tx_event` is always at `0x300d0a4` — a stable anchor.
+
+### Hardware platform variants (from receiver naming)
+
+| Naming prefix | dmr.block range | Notes |
+|---|---|---|
+| `DM32.00.01.*` | 0x302509c–0x3025514 | Older hardware platform |
+| `DM32.01.01.*` | 0x3024fd8–0x30255e8 | Standard DM32UV (all DM-32UV and DP-570UV) |
+| `DM32.01.02.*` | 0x30254a0 | HW rev 2 |
+| `DM32.01.L01.*` | 0x3024480 | "L" variant (different RF or display hw) |
+| `DM32.NRF.*` | 0x3025480–0x30254c4 | NRF platform variant |
+| `DM32.NRFB.*` | 0x3025664 | NRFB platform variant |
+
+### Extractable region
+
+The confirmed data handler spans from roughly `dmr.data_call_setup` to `dmr.tx_enqueue`:
+- For DM32.01.01.049: `0x301df4c`–`0x3029474` (~46 KB of the 880 KB app)
+- Boundaries can be computed per-version from the profile symbols
+
+The full Baofeng app binary (`receiver-application.bin`) is `0x0300C000`–`0x030E8000` in flash (880 KB).
+
+### Cross-model
+
+We only have DM32-family firmware locally. Other HR_C7000 boards in the RadioFoundry tree (db25d, dm1801pro, rt10) exist but their stock firmware binaries are not in this collection. Any firmware from those radios can be compared by: (1) searching for `D1.01.01.004` to identify the same TSDK snapshot, and (2) searching for the `dmr.block` function signature (`hrc7000_dmr_glue` calling convention + first 16 instruction bytes) to anchor the confirmed data handler.
+
+---
+
 ## core/aprs — Source Audit & OTA Reachability
 
 ### Attack surface
