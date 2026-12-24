@@ -241,3 +241,80 @@ Shipped images are unaffected: `FEATURE_DEFS` in `features.mk:554` always passes
 - Both parent commits are mutation-fuzz test additions — bugs were fuzzer-found then fixed same day
 - Vulnerable window: `3010f7d7` (2026-07-30) → fixes (2026-09-27)
 - **No RadioFoundry releases or tags exist during the vulnerable window**
+
+---
+
+## Broader core/ git history memory safety audit
+
+**Scope**: All `core/` subdirectories beyond `core/dmr` and `core/aprs` — 652 commits reviewed for safety-relevant keywords (overflow, underflow, bounds, OOB, stack, corrupt, guard). Flagged commits examined in depth.
+
+**Method**: keyword grep on commit subjects across `core/` history, then diff + source analysis for each candidate. OTA reachability traced through the net/hostlink dispatch chain.
+
+### Findings
+
+| ID | Location | Commit | Type | Memory corruption? | OTA reachable? | Notes |
+|----|----------|--------|------|--------------------|:--------------:|-------|
+| F7 | `core/cps/cps_openfw.c` | `dc2b5234` (2026-12-12) | `req_len - 8u` unsigned wrap in X 2 write handler | **YES** — OOB read of `req[2048]` static + write to pending codeplug sector cache. UBSan-confirmed. | **NO** | USB/serial hostlink only. CPS explicitly excluded from network path (`net.h`: "never over RF"). TFTP codeplug uses `cps_fast.h`, not `cps_openfw.c`. |
+| F8 | `core/dmr/dmrDataService.c` | `f4b19e9f` (2026-11-20) | LRRP interval `uint32_t × 1000` overflow in timer setup | **NO** — integer overflow in timer arithmetic, not memory | **YES** (commercial builds) | Pre-fix: no upper bound on `request->intervalSeconds`. With `interval ≈ 4.3M`, `interval * 1000U` wraps a uint32_t to ~2496ms → LRRP fires every 2.5 s. OTA via LRRP Triggered Start, no source check. DoS-category, not memory corruption. Fixed: `LRRP_MAX_INTERVAL_S = 86400` cap. |
+| — | `core/debuglink/debuglink_satellite.c` | `e62d0fcf` (2026-11-23) | Satellite command arrays on RTOS task stack | **NO** — stack depth management, not input-triggered | **NO** | Arrays moved from stack to static union to prevent task stack overflow on deepest call path. |
+| — | `core/fota/fota_xfer.c` | `c437e5da` (2026-12-20) | FOTA chunk DATA handler | None found | **NO** | Chunk size exactly validated (must match expected), CRC checked before staging, flash writes bounded by `MAX_PAGES`. Reachable only via debug link (USB/UART/BT). |
+| — | `core/snmp/snmp*.c` | — | SNMP BER parser OTA | None found | YES (commercial) | Long-form length field (`octets ≤ 2`), `n > left - hdr` guard, all copies bounded by `SNMP_OID_MAX=24` or `SNMP_RF_MAX=300`. Clean. |
+| — | `core/ysf/ysf_*.c` | `96232b72` (2026-12-15) | YSF (C4FM) RX call/frame layers | None found | YES | All memcpys use constant sizes (`YSF_CSD_BYTES`, `YSF_DCH_BYTES`; from FEC decoder which always produces fixed-size output). Clean. |
+| — | `core/nxdn/*.c` | — | NXDN call/frame layers | None found | YES | All copies use constant FEC-output sizes. No variable-length memcpy from air. |
+| — | `core/p25/*.c` | — | P25 trunking/TSBK/PDU parsers | None found | YES | No memcpy with attacker-controlled size in inbound path. Clean. |
+| — | `core/aprs/aprs_fmt.c` | — | APRS message/object parser | None found | YES | `al ≤ APRS_ADDRESSEE_LEN=9`, `k-1 ≤ APRS_NAME_MAX=9`; all copies into correctly-sized struct fields. |
+| — | `core/hostlink/hostlink.c` | `3bbaa6bb` (2026-11-22) | RTOS task stack overruns | Stack depth only | NO | Two non-default-build stack overruns (`DB25-D fm-minimal` radio task, `DM-1701 CONFIG_DEBUGLINK=n` host task). Static call-depth, not input-triggered. |
+| — | `core/net/rigctld.c` | `ca67488f` (2026-09-27) | Line buffer truncation | **NO** | LAN only | `LINE_MAX=64` buffer guard prevents overflow; truncated 63-char command executed as shorter command (frequency truncation). Logic bug only. |
+| — | `core/dmr/dmrData.c` | `cb61ae59` (2026-12-11) | DMR confirmed block coding rate validation | Defense-in-depth | YES | Pre-fix: inconsistent `dataType` across blocks in a session. Existing guards (`cnf.total * dataLen > DMR_DATA_MAX_PACKET`, `dataLen != dmrDataConfirmedBlockData(burst->dataType)`) already prevent buffer overflow. `cb61ae59` adds early rejection. Memory-safe both before and after. |
+| — | `core/storage/` | `d3a23a9f` (2026-08-22) | Foreign-region guard | None — logic/safety | NO | Prevents settings ring / journal writes when flash contains another firmware's data. Not exploitable via inbound RF. |
+
+### CPS X 2 cut-short (F7) — deeper analysis
+
+**Pre-fix code** (`core/cps/cps_openfw.c`, before `dc2b5234`):
+```c
+case 2: {  // CPS X 2: host writes sector data
+    uint32_t addr = be32(&req[2]);
+    uint32_t len  = be16(&req[6]);         // reads req[6..7] even if req_len < 8
+    if (len > req_len - 8u) {              // req_len - 8u WRAPS if req_len < 8
+        len = (uint32_t)req_len - 8u;      // clip silently doesn't fire
+    }
+    for (uint32_t i = 0; i < len; i++) {
+        sector[a - sector_addr] = req[8 + i]; // reads past req[] into adjacent static memory
+    }
+}
+```
+
+**When `req_len < 8`**: `req_len - 8u` wraps to ~2^32-6 → clip check always false → `len` stays at whatever `be16(&req[6])` said. Loop reads `req[8 + i]` past the actual received bytes into adjacent BSS.
+
+**Write destination**: bounded by the `byte_ok(a)` check in the loop — only sector addresses within the pending codeplug sector cache are writable.
+
+**Attack surface**: CPS is the **USB serial hostlink only**. Confirmed from three sources:
+1. `hostlink.c` line 414: `hostlink_network_mode()` check disqualifies network path
+2. `net/net.h`: "never over RF" comment on CPS over network
+3. `net/tftp_codeplug.c` uses `cps_fast.h`, a separate fast-CPS path that does not call `cps_feed`/`cps_openfw.c`
+
+**Verdict**: Real UBSan-confirmed OOB, write to sector cache within static BSS, USB/serial only, **NOT OTA**.
+
+### LRRP interval overflow (F8) — deeper analysis
+
+**Pre-fix**: `request->intervalSeconds` read from `readUintvar()` (up to `UINT32_MAX = 4294967295`). No upper bound. `t->intervalMs = interval * 1000U` computed as uint32_t.
+
+**Attack path** (OTA, commercial builds with `CONFIG_DMR_LRRP=y`):
+1. Attacker sends a Triggered Start LRRP request with `intervalSeconds = 4295000` (or any value > 4294968)
+2. `4295000 * 1000U = 4,295,000,000 > UINT32_MAX` → wraps to `4,295,000,000 - 2^32 ≈ 32705` ms ≈ 32 s
+3. LRRP system fires position reports every 32 s instead of once per 4295 s
+
+**Worst case** (`intervalSeconds = UINT32_MAX = 4294967295`): `4294967295 * 1000U mod 2^32 = 4294967295000 mod 4294967296 ≈ 2496 ms`. LRRP fires every ~2.5 s, consuming TX budget continuously.
+
+**LRRP dispatch gate**: no source address check (`CONFIG_DMR_LRRP && !toPc && isUDP && port==LRRP_PORT && !group` — any DMR data sender). Requires LRRP-capable partner (private call), so not trivially broadcast-spammable, but any radio can initiate.
+
+**Verdict**: OTA-reachable integer overflow DoS on commercial builds. **Not memory corruption.** Fixed by `LRRP_MAX_INTERVAL_S = 86400` cap in `f4b19e9f`.
+
+### Verdict summary
+
+Of the entire `core/` tree (all subsystems, 652 commits, source-audited for all OTA-reachable parsers):
+
+- **Memory corruption reachable OTA**: **NONE FOUND** in current codebase. All confirmed memory safety fixes were non-OTA (CPS USB/serial) or had sufficient existing guards.
+- **Logic/DoS reachable OTA (now fixed)**: LRRP interval overflow (F8), commercial builds only.
+- **Memory corruption not OTA**: CPS X 2 cut-short (F7), USB/serial only.
+- The DMR data, SNMP, YSF, NXDN, P25, and APRS parsers are memory-safe in the current codebase.
