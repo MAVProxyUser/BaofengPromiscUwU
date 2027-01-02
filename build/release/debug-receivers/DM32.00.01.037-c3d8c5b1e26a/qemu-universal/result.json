@@ -1,0 +1,237 @@
+{
+  "stock_version": "DM32.00.01.037",
+  "stock_sha256": "c3d8c5b1e26a2ec38a6f36525ebb434f1bab9e3089f5ecf5cd37563a96a8830c",
+  "application_sha256": "dd9c3ac873ac742f8188ac5e31ac447b6dffb0232d2330f7b2fdd28e4afa29fc",
+  "records_sha256": "81cbf00a568e2ae8c4c9acc3d5b6df1d1a7e9de041b989818d826b502377bfec",
+  "records": 180,
+  "technique": "hw-tick-slot",
+  "tick_hw_slot": "0x10084",
+  "before": {
+    "tick_ctr": 507,
+    "hw_tick_slot": 67146,
+    "idle_hook": 0,
+    "os_tick": 517,
+    "led_count": 3082595447,
+    "gpio": 4100
+  },
+  "samples": [
+    {
+      "tick_ctr": 1774,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1784,
+      "led_count": 123,
+      "gpio": 8392705
+    },
+    {
+      "tick_ctr": 1830,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1839,
+      "led_count": 177,
+      "gpio": 8392706
+    },
+    {
+      "tick_ctr": 1885,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1897,
+      "led_count": 235,
+      "gpio": 8392706
+    },
+    {
+      "tick_ctr": 1941,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1951,
+      "led_count": 289,
+      "gpio": 8392704
+    },
+    {
+      "tick_ctr": 1996,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2008,
+      "led_count": 347,
+      "gpio": 8392705
+    },
+    {
+      "tick_ctr": 2054,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2064,
+      "led_count": 403,
+      "gpio": 8392706
+    },
+    {
+      "tick_ctr": 2162,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2194,
+      "led_count": 535,
+      "gpio": 8392709
+    },
+    {
+      "tick_ctr": 2317,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2337,
+      "led_count": 682,
+      "gpio": 8392706
+    },
+    {
+      "tick_ctr": 2468,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2499,
+      "led_count": 844,
+      "gpio": 8392705
+    },
+    {
+      "tick_ctr": 2630,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2661,
+      "led_count": 1002,
+      "gpio": 8392710
+    },
+    {
+      "tick_ctr": 2784,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2803,
+      "led_count": 1148,
+      "gpio": 8392706
+    },
+    {
+      "tick_ctr": 2936,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2967,
+      "led_count": 1312,
+      "gpio": 8392705
+    }
+  ],
+  "registers": {
+    "svc_ctx": 1,
+    "cr": [
+      [
+        0,
+        0,
+        2147483904
+      ],
+      [
+        1,
+        0,
+        65536
+      ],
+      [
+        2,
+        0,
+        2147483968
+      ],
+      [
+        4,
+        0,
+        65952
+      ],
+      [
+        13,
+        0,
+        67895308
+      ],
+      [
+        18,
+        0,
+        0
+      ],
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        21,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        0
+      ],
+      [
+        31,
+        0,
+        0
+      ]
+    ],
+    "hook_ctx": [
+      2147483968,
+      2147483904,
+      54745,
+      0,
+      293340,
+      293128,
+      2147483968,
+      0,
+      0,
+      0,
+      0,
+      0,
+      97,
+      0,
+      293088,
+      66130,
+      2147483905
+    ],
+    "os": [
+      [
+        293108,
+        294664
+      ],
+      [
+        293572,
+        3097
+      ],
+      [
+        293580,
+        0
+      ],
+      [
+        293128,
+        54504215
+      ],
+      [
+        293544,
+        51277838
+      ],
+      [
+        402656204,
+        0
+      ]
+    ]
+  },
+  "trace": [
+    844649044,
+    1,
+    147,
+    25602,
+    1665,
+    25612,
+    83,
+    180
+  ],
+  "checks": {
+    "tick_slot_patched": true,
+    "os_tick_alive": true,
+    "led_count_rising": true,
+    "gpio_both_states": true
+  },
+  "passed": true
+}

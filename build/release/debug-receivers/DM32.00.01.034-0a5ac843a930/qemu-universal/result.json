@@ -1,0 +1,237 @@
+{
+  "stock_version": "DM32.00.01.034",
+  "stock_sha256": "0a5ac843a930a619ac0207af37cd2e396e4514dac44fc9ce825dc0c500dd53a5",
+  "application_sha256": "74d3c6e424f587ceaa721890a17b8cdc1726362ab37cb1c0d36c585cc6639025",
+  "records_sha256": "d7da318d02044762ca23e3100d3c3e2368ec0a0f4d4de8241f0a0731ec357f18",
+  "records": 180,
+  "technique": "hw-tick-slot",
+  "tick_hw_slot": "0x10084",
+  "before": {
+    "tick_ctr": 507,
+    "hw_tick_slot": 67146,
+    "idle_hook": 0,
+    "os_tick": 518,
+    "led_count": 3082595447,
+    "gpio": 4100
+  },
+  "samples": [
+    {
+      "tick_ctr": 1777,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1789,
+      "led_count": 125,
+      "gpio": 4102
+    },
+    {
+      "tick_ctr": 1836,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1848,
+      "led_count": 184,
+      "gpio": 4102
+    },
+    {
+      "tick_ctr": 1895,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1906,
+      "led_count": 242,
+      "gpio": 4102
+    },
+    {
+      "tick_ctr": 1952,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 1963,
+      "led_count": 298,
+      "gpio": 4101
+    },
+    {
+      "tick_ctr": 2009,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2021,
+      "led_count": 356,
+      "gpio": 4101
+    },
+    {
+      "tick_ctr": 2067,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2079,
+      "led_count": 414,
+      "gpio": 4102
+    },
+    {
+      "tick_ctr": 2168,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2199,
+      "led_count": 540,
+      "gpio": 4101
+    },
+    {
+      "tick_ctr": 2329,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2342,
+      "led_count": 683,
+      "gpio": 4098
+    },
+    {
+      "tick_ctr": 2471,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2500,
+      "led_count": 841,
+      "gpio": 4097
+    },
+    {
+      "tick_ctr": 2631,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2660,
+      "led_count": 1001,
+      "gpio": 4102
+    },
+    {
+      "tick_ctr": 2791,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2801,
+      "led_count": 1141,
+      "gpio": 4098
+    },
+    {
+      "tick_ctr": 2929,
+      "hw_tick_slot": 352256,
+      "idle_hook": 0,
+      "os_tick": 2963,
+      "led_count": 1305,
+      "gpio": 4097
+    }
+  ],
+  "registers": {
+    "svc_ctx": 1,
+    "cr": [
+      [
+        0,
+        0,
+        2147483904
+      ],
+      [
+        1,
+        0,
+        65536
+      ],
+      [
+        2,
+        0,
+        2147483968
+      ],
+      [
+        4,
+        0,
+        65952
+      ],
+      [
+        13,
+        0,
+        67895308
+      ],
+      [
+        18,
+        0,
+        0
+      ],
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        21,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        0
+      ],
+      [
+        31,
+        0,
+        0
+      ]
+    ],
+    "hook_ctx": [
+      2147483968,
+      2147483904,
+      10160,
+      0,
+      292744,
+      292532,
+      2147483968,
+      0,
+      0,
+      0,
+      0,
+      0,
+      97,
+      0,
+      292492,
+      66130,
+      2147483905
+    ],
+    "os": [
+      [
+        292512,
+        294068
+      ],
+      [
+        292976,
+        3094
+      ],
+      [
+        292984,
+        0
+      ],
+      [
+        292532,
+        55180336
+      ],
+      [
+        292948,
+        51277034
+      ],
+      [
+        402656204,
+        0
+      ]
+    ]
+  },
+  "trace": [
+    844649044,
+    1,
+    147,
+    25550,
+    1668,
+    25560,
+    83,
+    180
+  ],
+  "checks": {
+    "tick_slot_patched": true,
+    "os_tick_alive": true,
+    "led_count_rising": true,
+    "gpio_both_states": true
+  },
+  "passed": true
+}

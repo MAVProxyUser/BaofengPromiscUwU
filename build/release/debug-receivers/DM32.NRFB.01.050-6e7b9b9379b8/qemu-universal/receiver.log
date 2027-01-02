@@ -1,0 +1,9 @@
+FLASH WRITE DROPPED addr=0x03000000 size=1 val=0x4 pc~0x00011e90
+dm32_dac: WARNING: DATA_A written while channel A is powered down (PD_CTRL bit 0 = 1); further such writes to A are not reported
+dm32_dac: WARNING: DATA_B written while channel B is powered down (PD_CTRL bit 1 = 1); further such writes to B are not reported
+dm32_dac: WARNING: DATA_C written while channel C is powered down (PD_CTRL bit 2 = 1); further such writes to C are not reported
+FLASH WRITE DROPPED addr=0x03000000 size=1 val=0x4 pc~0x0002bd08
+dm32_gpio: GPIOC13 driven while IO_DIPLEX gives the pad to LCD_DB6 (select 0) -- the level does not reach the pad
+dm32_gpio: I2C bus alpu: master clocks on after a slave NAK; the rest of the transfer is lost
+qemu-system-cskyv2: terminating on signal 15 from pid 40423 (<unknown process>)
+dm32-events: unimp=0 unassigned=0 flash_store=2 dac_pd=3 lcd_mux=0 lcd_off=0 ssi_discard=0 nor_wel=0 adc_pad=0 wdt_locked=0 pad_conflict=1 pad_unclaimed=0 i2c_nak=504

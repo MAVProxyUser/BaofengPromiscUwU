@@ -2464,7 +2464,7 @@ static struct {
 	uint8_t followup; /* CPS resident: 0 marker, 1 freeze, 2 LED */
 } moan_req;
 
-static uint8_t groan_profile=10; /* DM32.01.01.049 */
+static uint8_t groan_profile=16; /* Uni-0470-048-049 (DM32.00.01.048/DM32.01.01.047/DM32.01.01.049) */
 /* PromiscUwU's codeplug key stores the version name, never a table index. */
 #define PROMISCUWU_KEY_GROAN_VERSION 0x7f01u
 static void groan_profile_load(void)

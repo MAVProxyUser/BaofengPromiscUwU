@@ -1,0 +1,98 @@
+[
+  {
+    "stock": "DM32.00.01.034-0a5ac843a930.bin",
+    "stock_sha256": "0a5ac843a930a619ac0207af37cd2e396e4514dac44fc9ce825dc0c500dd53a5",
+    "application_sha256": "74d3c6e424f587ceaa721890a17b8cdc1726362ab37cb1c0d36c585cc6639025",
+    "passed": true
+  },
+  {
+    "stock": "DM32.00.01.037-c3d8c5b1e26a.bin",
+    "stock_sha256": "c3d8c5b1e26a2ec38a6f36525ebb434f1bab9e3089f5ecf5cd37563a96a8830c",
+    "application_sha256": "dd9c3ac873ac742f8188ac5e31ac447b6dffb0232d2330f7b2fdd28e4afa29fc",
+    "passed": true
+  },
+  {
+    "stock": "DM32.00.01.046-f8484c13c994.bin",
+    "stock_sha256": "f8484c13c994e920649d7b7bc2b98a98a76cfd0836865e5995a00627fc0c2887",
+    "application_sha256": "2a65271fcabb9e8df965a9078733ce0eb11a192fe07a4db4406253224ea25d6e",
+    "passed": true
+  },
+  {
+    "stock": "DM32.00.01.048-c7c46f9f131f.bin",
+    "stock_sha256": "c7c46f9f131f062eec29ec8dec12169cae80f2bfb87a1b6f1dfa28debda11c84",
+    "application_sha256": "2415e5592f1607cb12d21f547d1e18fd1c278846b9629b5b4717ce2421e3ee77",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.032-5ee2cb549792.bin",
+    "stock_sha256": "5ee2cb549792d5596fa50bb826613cde212e38f58b10b0084fdfd7b6032ec44d",
+    "application_sha256": "9ec3ed60c60836ab8152025cdc51ffa15d13095c7aa13b273fc99852fd33e2d5",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.037-249bcd25a021.bin",
+    "stock_sha256": "249bcd25a021bb5e384633232c3a2da5fb5cf0881d08fc4ab573faaf3a1fb28a",
+    "application_sha256": "fc1f1b5a622a4cf2edb4586a803150a92fa408b2251f994f5698370fb25370bd",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.039-101dd348b11b.bin",
+    "stock_sha256": "101dd348b11b21ba67274d40e1b2cc8248863e442c7da0471bc9f7db09f61f6b",
+    "application_sha256": "5e615a0c335a99d19ac805335db0a69f20058756f40cc3be03661476dd39cb13",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.040-016962d82b92.bin",
+    "stock_sha256": "016962d82b926e489e729abee46b13f97d223f8e97e07fe3b8bcba1dd1e37058",
+    "application_sha256": "0e2586cd614bd9d31dc4ab14efa16fb4c7c55dcc24d3c84163cb64a418578763",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.046-ab21bc8dedb2.bin",
+    "stock_sha256": "ab21bc8dedb225a3e48c72e07af029fd0c453f00018f3b83a062fd0b9a3e3049",
+    "application_sha256": "e7453baa181e3124f09088d266ab4269be4472e5ec85b19f80419e57e0692790",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.047-7c045763c5b9.bin",
+    "stock_sha256": "7c045763c5b98c85836e932d9b4612f2c97fe67f5a4893ff564ecff27cfe1005",
+    "application_sha256": "f5a9ffb458b9d8db5b72d4a2980de8cb846f34495b3fadbfec0cb0a8e7f93fc4",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.01.049-03107b6f600e.bin",
+    "stock_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
+    "application_sha256": "471bab20c75ec498913cbba8d48d4ccc6e484f8cf199850b7d235d65b867b47a",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.02.046-1930cbe7c8ae.bin",
+    "stock_sha256": "1930cbe7c8ae173badff868f5e6f1f754f8601956965696d1de4ce48433cbc93",
+    "application_sha256": "d3251dfa1099df23147e94d45bdcb03e92d1d587cf33f2a69d91990d70864be9",
+    "passed": true
+  },
+  {
+    "stock": "DM32.01.L01.048-fda860febfcf.bin",
+    "stock_sha256": "fda860febfcf1a234eed7fa73272112891074aac83746e4f8dfe224a2a700f8f",
+    "application_sha256": "f2c57d9301a3f8ee7c678c1c783658a28cbf580cbadbdc72a5f9771456928f58",
+    "passed": true
+  },
+  {
+    "stock": "DM32.NRF.01.049-aff6b4dc09dc.bin",
+    "stock_sha256": "aff6b4dc09dcce45847173defba26e94157cc628af86826e21e5af227bdc52dd",
+    "application_sha256": "70910e8635e607df4d46d4b2ae6531f2fb77030f3bcd407fb3a461ae21ca62c8",
+    "passed": true
+  },
+  {
+    "stock": "DM32.NRF.02.049-a8a5fc80e711.bin",
+    "stock_sha256": "a8a5fc80e7116e8e8c9926f9c5e6d56a72689d70e09db3f0fec57b3a01ec4a31",
+    "application_sha256": "ca22e3ecc44eacc2a32402878d1c44ba2145f6ae8e3229d2c569b74a6f38ec5a",
+    "passed": true
+  },
+  {
+    "stock": "DM32.NRFB.01.050-6e7b9b9379b8.bin",
+    "stock_sha256": "6e7b9b9379b88b37a797153fbefe8f00f433c77e7ccda1c170aa397acbf6171e",
+    "application_sha256": "bbbb13a1758669ad68459c6e3c28fb7c5cc31df7f2fce387da4d78c156846ffd",
+    "passed": true
+  }
+]
