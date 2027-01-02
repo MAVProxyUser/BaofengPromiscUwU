@@ -2,8 +2,8 @@
   "stock_version": "DM32.01.01.049",
   "stock_sha256": "03107b6f600e7fa95105af8324cff349c0f17fe30db249c14d11e79baa8da97a",
   "application_sha256": "471bab20c75ec498913cbba8d48d4ccc6e484f8cf199850b7d235d65b867b47a",
-  "records_sha256": "91879028a8eca9176ff050ed4f9899c6b9f8075c55f595dff091f2bfa7895948",
-  "records": 180,
+  "records_sha256": "9e075ea5e17d33156a1111ff49c5c937d0814cee7b09f8426d8a25a7669d0b65",
+  "records": 387,
   "before": {
     "tick": 507,
     "idle_hook": 0,
@@ -12,76 +12,76 @@
   },
   "samples": [
     {
-      "tick": 1757,
+      "tick": 5136,
       "idle_hook": 352256,
-      "led_count": 1308904,
-      "gpio": 8392706
+      "led_count": 16861887,
+      "gpio": 4101
     },
     {
-      "tick": 1807,
+      "tick": 5276,
       "idle_hook": 352256,
-      "led_count": 1849608,
-      "gpio": 8392705
+      "led_count": 17401056,
+      "gpio": 4102
     },
     {
-      "tick": 1857,
+      "tick": 5401,
       "idle_hook": 352256,
-      "led_count": 2365768,
-      "gpio": 8392705
+      "led_count": 17928825,
+      "gpio": 4097
     },
     {
-      "tick": 1908,
+      "tick": 5540,
       "idle_hook": 352256,
-      "led_count": 2909719,
-      "gpio": 8392705
+      "led_count": 18448963,
+      "gpio": 4098
     },
     {
-      "tick": 1957,
+      "tick": 5682,
       "idle_hook": 352256,
-      "led_count": 3437721,
-      "gpio": 8392704
+      "led_count": 18993727,
+      "gpio": 4097
     },
     {
-      "tick": 2006,
+      "tick": 5825,
       "idle_hook": 352256,
-      "led_count": 3956858,
-      "gpio": 8392706
+      "led_count": 19534435,
+      "gpio": 4098
     },
     {
-      "tick": 2098,
+      "tick": 5966,
       "idle_hook": 352256,
-      "led_count": 4502479,
-      "gpio": 8392705
+      "led_count": 20060078,
+      "gpio": 4097
     },
     {
-      "tick": 2240,
+      "tick": 6091,
       "idle_hook": 352256,
-      "led_count": 5035284,
-      "gpio": 8392710
+      "led_count": 20598668,
+      "gpio": 4098
     },
     {
-      "tick": 2375,
+      "tick": 6224,
       "idle_hook": 352256,
-      "led_count": 5575897,
-      "gpio": 8392705
+      "led_count": 21107456,
+      "gpio": 4101
     },
     {
-      "tick": 2502,
+      "tick": 6366,
       "idle_hook": 352256,
-      "led_count": 6120995,
-      "gpio": 8392706
+      "led_count": 21654467,
+      "gpio": 4102
     },
     {
-      "tick": 2644,
+      "tick": 6510,
       "idle_hook": 352256,
-      "led_count": 6653264,
-      "gpio": 8392705
+      "led_count": 22200662,
+      "gpio": 4102
     },
     {
-      "tick": 2784,
+      "tick": 6653,
       "idle_hook": 352256,
-      "led_count": 7198938,
-      "gpio": 8392706
+      "led_count": 22715590,
+      "gpio": 4101
     }
   ],
   "registers": {
@@ -146,7 +146,7 @@
     "hook_ctx": [
       2147483968,
       2147483904,
-      28278,
+      12557,
       0,
       271848,
       271636,
@@ -169,7 +169,7 @@
       ],
       [
         272080,
-        2924
+        6780
       ],
       [
         272088,
@@ -177,7 +177,7 @@
       ],
       [
         271636,
-        42750821
+        59461882
       ],
       [
         272052,
@@ -191,13 +191,13 @@
   },
   "trace": [
     844649044,
-    1,
-    147,
-    25614,
-    1648,
-    25624,
+    6,
+    202,
+    0,
+    4714,
+    0,
     83,
-    180
+    273
   ],
   "passed": true
 }
